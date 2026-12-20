@@ -52,7 +52,7 @@ test('metadata, drafts, redirects and sitemap are correct', async ({ request }) 
     const html = await (await request.get(path)).text()
     const listed = sitemap.includes(`<loc>https://amanchilabs.com${path}</loc>`)
     expect(listed, path).toBe(!/(privacy|terms)\/$/.test(path))
-    expect(html.includes('content="noindex"'), path).toBe(!listed)
+    expect(html.includes('content="noindex"'), path).toBe(!listed && !path.includes('dermaprivate'))
     if (listed) {
       expect(html).toContain(`<link rel="canonical" href="https://amanchilabs.com${path}">`)
       const data = JSON.parse(html.match(/ld\+json">(.*?)<\/script>/)![1])

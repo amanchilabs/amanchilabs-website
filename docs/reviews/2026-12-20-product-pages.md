@@ -36,3 +36,6 @@ Support for all three: `support@amanchilabs.com`; each page has `#support`. Exis
 
 ## Open before production
 Owner approval of screenshots and icons; legal review of the four drafts; DermaPrivate terms finalisation; reconcile the live dermaprivate.app copy (advertises a 14-day Pro trial) with 2.0 commercial policy; confirm legal entity spelling ("Amanchi Labs LLC" used, matching published legal text).
+
+## Independent review
+A separate read-only agent reviewed `9092542` and reported eight findings (backup statements in two privacy drafts, DermaPrivate policy/affiliate/AI qualifiers, camera wording, redirect-page SEO, email subjects). All eight were addressed in the following commit. It did not run tests or a browser, and it did not re-review the fixes.
