@@ -58,9 +58,9 @@ function ViewContent({ view }: { view: View }) {
 
           {/* Bento Preview Grid for Approved Public Portfolio */}
           <div className="vision-bento" style={{ marginTop: '28px' }}>
-            <ProductCard product="llc" mode="preview" />
             <ProductCard product="derma" mode="preview" />
             <ProductCard product="camping" mode="preview" />
+            <ProductCard product="llc" mode="preview" />
           </div>
 
           <div style={{ marginTop: '32px' }}>
@@ -154,9 +154,9 @@ function ViewContent({ view }: { view: View }) {
           </p>
 
           <div className="product-showcase-container" style={{ display: 'grid', gap: '20px' }}>
-            <ProductCard product="llc" mode="preview" />
             <ProductCard product="derma" mode="preview" />
             <ProductCard product="camping" mode="preview" />
+            <ProductCard product="llc" mode="preview" />
           </div>
 
           <div className="company-view__products-footer" style={{ marginTop: '32px' }}>
@@ -216,7 +216,7 @@ function ViewContent({ view }: { view: View }) {
             <Action href="#overview">Back to Our Vision</Action>
           </div>
           <p className="company-view__disclosure" style={{ marginTop: '28px' }}>
-            &copy; 2026 Amanchi Labs &middot; Independent product studio &middot; <a href="/privacy.html">Website privacy notice</a>
+            &copy; 2026 Amanchi Labs LLC &middot; Independent product studio &middot; <a href="/privacy.html">Website privacy notice</a>
           </p>
         </>
       )
@@ -234,8 +234,8 @@ function ViewContent({ view }: { view: View }) {
     case 'camping':
       return (
         <>
-          <p className="company-view__eyebrow">CAMPING-TALLY / IN DEVELOPMENT</p>
-          <h2 id="selected-heading" tabIndex={-1}>Better camping trips. Less coordination. More adventure.</h2>
+          <p className="company-view__eyebrow">CAMPINGTALLY / IN DEVELOPMENT</p>
+          <h2 id="selected-heading" tabIndex={-1}>Plan Together. Camp Together.</h2>
           <ProductCard product="camping" mode="showcase" />
         </>
       )
@@ -357,7 +357,7 @@ export function CompanyView({ activePanel, overviewSection }: Props) {
         </div>
 
         <footer className="narrative-footer">
-          <span>&copy; 2026 Amanchi Labs</span>
+          <span>&copy; 2026 Amanchi Labs LLC</span>
           <span>Independent Technology Studio</span>
         </footer>
       </aside>
@@ -412,6 +412,8 @@ export function CompanyView({ activePanel, overviewSection }: Props) {
           ? 'DermaPrivate'
           : view === 'wealth'
           ? 'WealthPrivate'
+          : view === 'camping'
+          ? 'CampingTally'
           : view.charAt(0).toUpperCase() + view.slice(1)}
       </p>
     </main>

@@ -13,9 +13,9 @@ type Props = {
 
 // Approved public portfolio
 const APPROVED_APPLICATIONS: { id: PanelId; label: string }[] = [
-  { id: 'llc-tax', label: 'LLCBookKeepingTaxReturn' },
   { id: 'derma', label: 'DermaPrivate' },
-  { id: 'camping', label: 'Camping-Tally' },
+  { id: 'camping', label: 'CampingTally' },
+  { id: 'llc-tax', label: 'LLCBookKeepingTaxReturn' },
 ]
 
 export function MobileNav({ activePanel, navigate, open, setOpen }: Props) {

@@ -442,3 +442,6 @@
     animation: none !important;
   }
 }
+
+/* The first product in launch order leads the portfolio. */
+.vision-bento > .card-derma { grid-column: 1 / -1; }

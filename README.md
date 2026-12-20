@@ -35,7 +35,7 @@ To use an existing Google Chrome installation instead:
 PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
 ```
 
-To check a running production preview, set `SITE_TEST_URL` to its URL. Without that variable, the test config starts Vite on port 5174. Screenshots and traces in `test-results` are ignored.
+To check a running production preview, set `SITE_TEST_URL` to its URL. Without that variable, the test config builds the site and serves it on port 5174. Screenshots and traces in `test-results` are ignored.
 
 ## Deployment
 
@@ -48,6 +48,6 @@ For GitHub Pages, configure the Pages workflow to install dependencies, run `npm
 
 ## Updating the portfolio
 
-Public discovery and individual product introduction copy live in `src/site/CompanyView.tsx`. Only WealthPrivate and DermaPrivate are featured. DermaPrivate is IN TESTING; WealthPrivate is IN DEVELOPMENT. Do not advertise speculative products or infer privacy capabilities from marketing copy. New capability statements are framed as design intentions; see `docs/reviews/product-claim-verification.md`.
+Homepage summaries live in `src/site/components/ProductCard.tsx`, in launch order: DermaPrivate, CampingTally, LLCBookKeepingTaxReturn. Product and legal pages are static HTML under `public/apps/`, styled by `public/assets/styles.css`; edit them directly. Do not add store links, prices or availability claims until verified. See `docs/reviews/2026-12-20-product-pages.md`.
 
-The Contact panel links to `founder@amanchilabs.com` and `support@amanchilabs.com`. Local implementation approval does not authorize merge, push, or deployment.
+The Contact panel links to `founder@amanchilabs.com` and `support@amanchilabs.com`. Merge and deployment need owner approval.

@@ -216,3 +216,9 @@
   border-top: 1px solid var(--color-border);
   padding-top: 14px;
 }
+
+.card-icon { display: block; width: 56px; height: 56px; border-radius: 13px; margin-bottom: 16px; }
+.showcase-headline { font-family: var(--font-display); font-size: 20px; font-weight: 800; margin: 12px 0 8px; color: var(--color-ink-primary); }
+.showcase-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+
+.btn-action svg { width: 16px; height: 16px; flex: none; }

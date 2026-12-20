@@ -9,187 +9,49 @@ type Props = {
   mode: Mode
 }
 
+type Info = {
+  name: string; page: string; icon: string; status: string; tag: string; desc: string
+  headline: string; lead: string; note: string; site?: string
+}
+
+const PRODUCTS: Record<Exclude<ProductType, 'wealth'>, Info> = {
+  derma: {
+    name: 'DermaPrivate',
+    page: '/apps/dermaprivate/',
+    icon: '/assets/dermaprivate/icon.png',
+    status: 'In Testing',
+    tag: 'Personal skincare intelligence · In testing',
+    desc: 'Understand your skincare products, build personalized routines, and explore ingredient-aware insights with privacy-first intelligence.',
+    headline: 'Smarter skincare. Your routine. Your control.',
+    lead: 'A privacy-first skincare companion designed to help you understand the products you use, organize your daily routines, and make more informed skincare decisions.',
+    note: 'In testing. Features may change before release. Ingredient observations and AI suggestions are informational and do not replace professional medical advice.',
+    site: 'https://www.dermaprivate.app/',
+  },
+  camping: {
+    name: 'CampingTally',
+    page: '/apps/campingtally/',
+    icon: '/assets/campingtally/icon.png',
+    status: 'In Development',
+    tag: 'Group camping & trip coordination · In development',
+    desc: 'Plan camping trips together. Coordinate events, tasks, packing, carpools, and shared expenses.',
+    headline: 'Plan Together. Camp Together.',
+    lead: 'Organize camping trips, coordinate your group, manage packing lists and shared expenses, and keep important trip information available even when internet access is limited.',
+    note: 'In development. Availability and individual capabilities depend on the release stage.',
+  },
+  llc: {
+    name: 'LLCBookKeepingTaxReturn',
+    page: '/apps/llc-tax/',
+    icon: '/assets/llc-tax/icon.png',
+    status: 'In Development',
+    tag: 'Business finance & tax readiness · In development',
+    desc: 'Bookkeeping, member ownership, financial reporting, and tax preparation support for small businesses and multi-member LLCs.',
+    headline: 'Your business finances. Organized. Understood. Tax-ready.',
+    lead: 'A comprehensive bookkeeping and tax-readiness application designed for LLC owners who want greater control over their financial records.',
+    note: 'In development. Tax features and calculations require validation before use for actual filings. The application is not a substitute for professional tax advice.',
+  },
+}
+
 export function ProductCard({ product, mode }: Props) {
-  // LLCBookKeepingTaxReturn
-  if (product === 'llc') {
-    return mode === 'preview' ? (
-      <div className="product-preview-card card-llc">
-        <div>
-          <span className="card-meta-tag">BUSINESS FINANCE &amp; TAX READINESS &middot; IN DEVELOPMENT</span>
-          <h3 className="card-title">LLCBookKeepingTaxReturn</h3>
-          <p className="card-desc">
-            Bookkeeping, member ownership, financial reporting, and tax preparation support for small businesses and multi-member LLCs.
-          </p>
-        </div>
-        <a className="btn-action" href="#llc-tax">
-          Discover LLCBookKeepingTaxReturn <ArrowIcon aria-hidden="true" />
-        </a>
-      </div>
-    ) : (
-      <div className="showcase-card llc">
-        <div className="showcase-head-row">
-          <div>
-            <span className="card-meta-tag" style={{ color: 'var(--color-forest)' }}>
-              BUSINESS BOOKKEEPING &amp; TAX INTELLIGENCE &middot; IN DEVELOPMENT
-            </span>
-            <h3 className="showcase-title">LLCBookKeepingTaxReturn</h3>
-          </div>
-          <span className="status-badge" style={{ background: '#FEF3C7', color: '#92400E', borderColor: '#FDE68A' }}>
-            In Development
-          </span>
-        </div>
-        <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: 800, margin: '12px 0 8px', color: 'var(--color-ink-primary)' }}>
-          Your business finances. Organized. Understood. Tax-ready.
-        </h4>
-        <p className="showcase-lead">
-          A comprehensive bookkeeping and tax-readiness application designed for LLC owners who want greater control over their financial records.
-        </p>
-        <p style={{ color: 'var(--color-ink-muted)', marginBottom: '24px', lineHeight: 1.6 }}>
-          Track business transactions, manage member ownership and contributions, understand financial performance, and prepare organized information for tax reporting.
-        </p>
-
-        <h5 style={{ fontFamily: 'var(--font-display)', fontSize: '15px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', margin: '20px 0 12px' }}>
-          Core capabilities
-        </h5>
-        <div className="capabilities-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '14px', margin: '16px 0 24px' }}>
-          <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-            <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Business Bookkeeping</strong>
-            <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Income, expenses, transaction categorization, and financial records.</span>
-          </div>
-          <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-            <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Member Ownership &amp; Capital</strong>
-            <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Track member ownership percentages, contributions, distributions, and capital accounts.</span>
-          </div>
-          <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-            <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Financial Reporting</strong>
-            <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Profit and loss, financial summaries, and exportable business records.</span>
-          </div>
-          <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-            <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Tax Readiness</strong>
-            <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Designed to support Schedule C and multi-member LLC partnership reporting workflows, including Form 1065 and Schedule K-1 preparation.</span>
-          </div>
-          <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-            <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Ownership &amp; Allocation Tracking</strong>
-            <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Planned support for ownership changes, partner allocations, tax basis, and at-risk calculations.</span>
-          </div>
-          <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-            <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Privacy-First Architecture</strong>
-            <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Designed to keep business financial information under the owner's control, with local-first processing and optional intelligence features.</span>
-          </div>
-        </div>
-
-        <div style={{ display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap', marginTop: '24px' }}>
-          <a
-            href="mailto:founder@amanchilabs.com?subject=LLCBookKeepingTaxReturn%20inquiry"
-            className="btn-action btn-action--primary"
-          >
-            Get in touch about LLCBookKeepingTaxReturn <ArrowIcon aria-hidden="true" />
-          </a>
-          <a href="#products" className="return-link">
-            Back to Products
-          </a>
-        </div>
-        <p className="showcase-footnote">
-          *In development. Tax features and calculations require validation before use for actual filings. The application is not a substitute for professional tax advice.
-        </p>
-      </div>
-    )
-  }
-
-  // Camping-Tally
-  if (product === 'camping') {
-    return mode === 'preview' ? (
-      <div className="product-preview-card card-camping">
-        <div>
-          <span className="card-meta-tag">GROUP CAMPING &amp; TRIP COORDINATION &middot; IN DEVELOPMENT</span>
-          <h3 className="card-title">Camping-Tally</h3>
-          <p className="card-desc">
-            Plan camping trips together. Coordinate attendance, cabin reservations, carpools, responsibilities, and shared expenses in one organized platform.
-          </p>
-        </div>
-        <a className="btn-action" href="#camping">
-          Discover Camping-Tally <ArrowIcon aria-hidden="true" />
-        </a>
-      </div>
-    ) : (
-      <div className="showcase-card camping">
-        <div className="showcase-head-row">
-          <div>
-            <span className="card-meta-tag" style={{ color: 'var(--color-ice-blue)' }}>
-              GROUP CAMPING &amp; TRIP MANAGEMENT &middot; IN DEVELOPMENT
-            </span>
-            <h3 className="showcase-title">Camping-Tally</h3>
-          </div>
-          <span className="status-badge" style={{ background: '#E0F2FE', color: '#0369A1', borderColor: '#BAE6FD' }}>
-            In Development
-          </span>
-        </div>
-        <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: 800, margin: '12px 0 8px', color: 'var(--color-ink-primary)' }}>
-          Better camping trips. Less coordination. More adventure.
-        </h4>
-        <p className="showcase-lead">
-          A collaborative camping coordination platform designed to make organizing group trips simpler, more transparent, and less stressful.
-        </p>
-        <p style={{ color: 'var(--color-ink-muted)', marginBottom: '24px', lineHeight: 1.6 }}>
-          Bring your group together to plan upcoming trips, manage attendance, coordinate logistics, and keep everyone informed.
-        </p>
-
-        <h5 style={{ fontFamily: 'var(--font-display)', fontSize: '15px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', margin: '20px 0 12px' }}>
-          Core capabilities
-        </h5>
-        <div className="capabilities-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '14px', margin: '16px 0 24px' }}>
-          <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-            <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Trip Planning &amp; Calendar</strong>
-            <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Organize upcoming camping trips, destinations, dates, and important milestones.</span>
-          </div>
-          <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-            <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>RSVP &amp; Attendance</strong>
-            <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Collect member responses, track confirmed participants, manage capacity, and coordinate waitlists.</span>
-          </div>
-          <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-            <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Cabin &amp; Campsite Coordination</strong>
-            <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Track reservations, cabin availability, and accommodation arrangements.</span>
-          </div>
-          <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-            <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Carpools &amp; Travel Logistics</strong>
-            <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Coordinate transportation, available seats, departure arrangements, and travel responsibilities.</span>
-          </div>
-          <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-            <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Group Responsibilities</strong>
-            <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Organize meals, supplies, packing activities, and shared camping duties.</span>
-          </div>
-          <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-            <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Shared Expenses &amp; Financial Coordination</strong>
-            <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Support transparent expense tracking, contributions, and trip-related financial coordination as those features become available.</span>
-          </div>
-          <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-            <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Trip Readiness &amp; Notifications</strong>
-            <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Highlight important tasks, deadlines, and unresolved planning issues so the group can prepare together.</span>
-          </div>
-          <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-            <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Private Group Collaboration</strong>
-            <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Designed for authorized group members, with appropriate access controls for shared trip information.</span>
-          </div>
-        </div>
-
-        <div style={{ display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap', marginTop: '24px' }}>
-          <a
-            href="mailto:founder@amanchilabs.com?subject=Camping-Tally%20inquiry"
-            className="btn-action btn-action--primary"
-          >
-            Get in touch about Camping-Tally <ArrowIcon aria-hidden="true" />
-          </a>
-          <a href="#products" className="return-link">
-            Back to Products
-          </a>
-        </div>
-        <p className="showcase-footnote">
-          *In development. Availability and individual capabilities depend on the release stage.
-        </p>
-      </div>
-    )
-  }
-
   // Legacy WealthPrivate (Transition Notice)
   if (product === 'wealth') {
     return mode === 'preview' ? (
@@ -240,94 +102,39 @@ export function ProductCard({ product, mode }: Props) {
     )
   }
 
-  // DermaPrivate
+  const info = PRODUCTS[product]
   return mode === 'preview' ? (
-    <div className="product-preview-card card-derma">
+    <div className={`product-preview-card card-${product}`}>
       <div>
-        <span className="card-meta-tag">PERSONAL SKINCARE INTELLIGENCE &middot; IN TESTING</span>
-        <h3 className="card-title">DermaPrivate</h3>
-        <p className="card-desc">
-          Understand your skincare products, build personalized routines, and explore ingredient-aware insights with privacy-first intelligence.
-        </p>
+        <img className="card-icon" src={info.icon} alt="" width="56" height="56" />
+        <span className="card-meta-tag">{info.tag}</span>
+        <h3 className="card-title">{info.name}</h3>
+        <p className="card-desc">{info.desc}</p>
       </div>
-      <a className="btn-action" href="#derma">
-        Discover DermaPrivate <ArrowIcon aria-hidden="true" />
+      <a className="btn-action" href={info.page}>
+        Discover {info.name} <ArrowIcon aria-hidden="true" />
       </a>
     </div>
   ) : (
-    <div className="showcase-card derma">
+    <div className={`showcase-card ${product}`}>
       <div className="showcase-head-row">
-        <div>
-          <span className="card-meta-tag" style={{ color: 'var(--color-sage)' }}>
-            PERSONAL SKINCARE INTELLIGENCE &middot; IN TESTING
-          </span>
-          <h3 className="showcase-title" style={{ color: 'var(--color-forest)' }}>
-            DermaPrivate
-          </h3>
-        </div>
-        <span
-          className="status-badge"
-          style={{ background: 'rgba(61,107,80,0.1)', color: 'var(--color-sage)', borderColor: 'rgba(61,107,80,0.3)' }}
-        >
-          In Testing &middot; Web Companion
-        </span>
+        <h3 className="showcase-title">{info.name}</h3>
+        <span className="status-badge">{info.status}</span>
       </div>
-      <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: 800, margin: '12px 0 8px', color: 'var(--color-ink-primary)' }}>
-        Smarter skincare. Your routine. Your control.
-      </h4>
-      <p className="showcase-lead">
-        A privacy-first skincare companion designed to help you understand the products you use, organize your daily routines, and make more informed skincare decisions.
-      </p>
-      <p style={{ color: 'var(--color-ink-muted)', marginBottom: '24px', lineHeight: 1.6 }}>
-        Bring your products and routines together in one personal experience, with optional AI assistance when you want another perspective.
-      </p>
-
-      <h5 style={{ fontFamily: 'var(--font-display)', fontSize: '15px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', margin: '20px 0 12px' }}>
-        Core capabilities
-      </h5>
-      <div className="capabilities-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '14px', margin: '16px 0 24px' }}>
-        <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-          <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Personalized Routine Planning</strong>
-          <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Organize morning and evening skincare routines with clear, manageable steps.</span>
-        </div>
-        <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-          <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Product &amp; Ingredient Awareness</strong>
-          <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Review skincare products and available ingredient information to better understand your routine.</span>
-        </div>
-        <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-          <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Ingredient Compatibility Insights</strong>
-          <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Rule-based observations help identify potential ingredient conflicts and routine considerations.</span>
-        </div>
-        <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-          <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Routine Tracking</strong>
-          <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Keep track of your skincare activities and develop more consistent habits.</span>
-        </div>
-        <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-          <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Optional AI Assistance</strong>
-          <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Explore AI-assisted suggestions when you choose. AI recommendations are proposals, not automatic changes to your routine.</span>
-        </div>
-        <div className="capability-card" style={{ background: 'var(--color-wealth-tint)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '16px' }}>
-          <strong style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Privacy-First Experience</strong>
-          <span style={{ fontSize: '13px', color: 'var(--color-ink-muted)' }}>Designed around local-first personal skincare management and user-controlled optional AI interactions.</span>
-        </div>
-      </div>
-
-      <div style={{ display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap', marginTop: '24px' }}>
-        <a
-          href="https://www.dermaprivate.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-action btn-action--primary"
-        >
-          Explore DermaPrivate <ExternalIcon aria-hidden="true" />
+      <h4 className="showcase-headline">{info.headline}</h4>
+      <p className="showcase-lead">{info.lead}</p>
+      <div className="showcase-actions">
+        <a className="btn-action btn-action--primary" href={info.page}>
+          {info.name} product page <ArrowIcon aria-hidden="true" />
         </a>
-        <a href="#products" className="return-link">
-          Back to Products
-        </a>
+        {info.site && (
+          <a href={info.site} target="_blank" rel="noopener noreferrer" className="btn-action">
+            Explore {info.name} <ExternalIcon aria-hidden="true" />
+          </a>
+        )}
+        <a href="#products" className="return-link">Back to Products</a>
       </div>
-      <p className="showcase-footnote">
-        *In testing. Features may change before release. Ingredient observations and AI suggestions are informational and do not replace professional medical advice.
-      </p>
+      <p className="showcase-footnote">{info.note}</p>
     </div>
   )
 }
