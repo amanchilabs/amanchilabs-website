@@ -1,10 +1,11 @@
 import { expect, test } from '@playwright/test'
-import { readFile } from 'node:fs/promises'
+import { access, readFile } from 'node:fs/promises'
 
 const products = ['dermaprivate', 'campingtally', 'llc-tax']
-const pages = products.flatMap(p => [`/apps/${p}/`, `/apps/${p}/privacy/`, `/apps/${p}/terms/`])
-// DermaPrivate legal routes redirect to the dedicated site, so they are checked as files.
-const local = pages.filter(path => !/dermaprivate\/(privacy|terms)/.test(path))
+const local = products.map(p => `/apps/${p}/`)
+// The only product legal route is DermaPrivate's privacy redirect to the dedicated site.
+// It is checked as a file. Unapproved drafts live in docs/legal-drafts and are not published.
+const pages = [...local, '/apps/dermaprivate/privacy/']
 
 test('homepage lists products in launch order and links to their pages', async ({ page }) => {
   await page.goto('/#products')
@@ -46,26 +47,33 @@ test('internal links and anchors resolve', async ({ page, request }) => {
   }
 })
 
-test('metadata, drafts, redirects and sitemap are correct', async ({ request }) => {
+test('metadata, redirects, sitemap and unpublished drafts are correct', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text()
   for (const path of pages) {
     const html = await (await request.get(path)).text()
     const listed = sitemap.includes(`<loc>https://amanchilabs.com${path}</loc>`)
-    expect(listed, path).toBe(!/(privacy|terms)\/$/.test(path))
-    expect(html.includes('content="noindex"'), path).toBe(!listed && !path.includes('dermaprivate'))
+    expect(listed, path).toBe(!path.endsWith('privacy/'))
+    expect(html.includes('noindex'), path).toBe(false)
     if (listed) {
       expect(html).toContain(`<link rel="canonical" href="https://amanchilabs.com${path}">`)
       const data = JSON.parse(html.match(/ld\+json">(.*?)<\/script>/)![1])
       expect(data['@type']).toBe('SoftwareApplication')
       expect(data.offers).toBeUndefined()
       expect(data.aggregateRating).toBeUndefined()
-    } else if (path.includes('dermaprivate')) {
-      const target = `https://www.dermaprivate.app/${path.split('/')[3]}/`
-      expect(html).toContain(`content="0; url=${target}"`)
     } else {
-      expect(html).toContain('Not in effect')
+      expect(html).toContain('content="0; url=https://www.dermaprivate.app/privacy/"')
     }
     expect(html).not.toMatch(/localhost|apps\.apple\.com|play\.google\.com/)
+  }
+})
+
+test('unapproved legal drafts are not in the deployment output and not linked', async () => {
+  for (const unpublished of ['campingtally/privacy', 'campingtally/terms', 'llc-tax/privacy', 'llc-tax/terms', 'dermaprivate/terms']) {
+    await expect(access(`dist/apps/${unpublished}/index.html`), unpublished).rejects.toThrow()
+  }
+  for (const path of local) {
+    const html = await readFile(`dist${path}index.html`, 'utf8')
+    expect(html.match(/href="\/[^"]*\/(privacy|terms)\/?"/g) ?? [], path).toEqual(path.includes('dermaprivate') ? ['href="/apps/dermaprivate/privacy/"'] : [])
   }
 })
 

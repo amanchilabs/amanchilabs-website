@@ -61,6 +61,9 @@ test('section keyboard, sidebar wrapping, skip link and reduced motion work', as
   await expect(page.locator('.company-view')).toHaveAttribute('data-view', 'why')
   await expect(page.locator('#selected-heading')).toBeFocused()
   await nav.getByRole('link', { name: 'Contact', exact: true }).click()
+  // The app moves focus to the new heading two animation frames after a view change.
+  // Wait for that, or a late move can take focus from the controls exercised below.
+  await expect(page.locator('#selected-heading')).toBeFocused()
   await page.getByRole('link', { name: 'Skip to content' }).focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('#main-content')).toBeFocused()

@@ -1,0 +1,62 @@
+# Legal review package: six product documents (2026-12-20)
+
+Status of everything here: **drafts for owner and qualified legal review. None is effective.** The draft HTML for CampingTally and LLCBookKeepingTaxReturn lives in this folder and is deliberately **not** part of the deployment output (`public/`). Nothing here may be submitted to App Store Connect or Google Play Console.
+
+Entity name: published legal text and these drafts say "Amanchi Labs LLC". Brand and policy say "AmanchiLabs LLC". No formation or registration record was found in the workspace, so the exact registered name is **owner clarification O-1**. Use the registered name wherever a legal document names the company.
+
+Common contact: support@amanchilabs.com (owner-approved, per the DermaPrivate checkpoint 3 record; it is the address on all pages).
+
+## 1. DermaPrivate Privacy Policy
+- Canonical URL: https://www.dermaprivate.app/privacy/ (the corporate route `/apps/dermaprivate/privacy/` only redirects there).
+- Publication status: **live, but it is the 1.x policy** (effective Oct 15, 2026). It is the only effective text, so the redirect stays.
+- Authoritative source for the replacement: `dermaprivate/docs/phase5/legal/PRIVACY-POLICY-2.0-DRAFT.md`, `DP2-LEGAL-UPDATE-DRAFT.md`, `LEGAL-REVIEW-NOTES.md`, `PUBLICATION-CHECKLIST.md`. The dedicated-site agent owns publication.
+- Behavior that changes from 1.x: encrypted local database and photo vault; no trial in the app; catalog downloaded by shipping country; customer-owned AI keys with a per-request preview; affiliate links disclosed; encrypted user-created backup instead of OS device backups; "Delete all data" scope.
+- Unresolved facts: entitlement-service retention and deletion (LEGAL-REVIEW-NOTES, L2); named affiliate networks (Awin only today, Rakuten and CJ unpublished); which AI providers ship (the notes say Groq, the portfolio policy says Groq, OpenAI, Anthropic and Gemini).
+- Owner approval: publication date, wording. Legal review: AI provider and affiliate disclosures, retention.
+
+## 2. DermaPrivate Terms of Use
+- Canonical URL: https://www.dermaprivate.app/terms/ (no corporate route; the redirect was removed from the deployment because the live page calls itself a draft).
+- Publication status: **live page is a self-described draft** (Oct 14, 2026). Until approved, store standard terms apply and the in-app link stays unset.
+- Source: `TERMS-OF-USE-2.0-DRAFT.md`.
+- Unresolved: disclaimers, liability, governing law and venue (L4); subscription, refund and Pro scope wording; backup-password responsibility.
+- Owner approval: Pro model wording. Legal review: all of L4.
+- Commercial record: Pro is a $9.99 one-time purchase for AI comparison and routine review, with customer-owned AI keys and no app-level trial (`PRO-CAPABILITY-MATRIX.md`, 2026-12-11). The live dermaprivate.app home still advertises a 14-day trial, which the matrix says is not part of 2.0. No conflict between approved records was found. The conflict is between approved records and stale 1.x website copy, which the dedicated-site agent will check before release. The corporate page stays price-neutral.
+
+## 3. CampingTally Privacy Policy
+- Intended URL: https://amanchilabs.com/apps/campingtally/privacy/ (**not deployed**). Draft: `campingtally-privacy.html`.
+- Authoritative source: CampingTally checkpoint rev 31 (branch `feature/campingtally-verified-clubs-entitlements-20261220`, `90be314`), `FUNCTIONAL-CAPABILITY-READINESS.csv`, owner decisions CT-BILL-DEC-06 and S076-D01.
+- Current behavior, as the draft states it: records stay on the device; nothing syncs to other members; no nearby exchange, organizer email, in-app backup, restore or export; the app excludes its records from OS backups; no account is created; store purchases are handled by Apple or Google; no analytics or advertising software in the build; permission prompts are photo library (profile picture) and device authentication (App Lock).
+- Delete Local Data: the typed-confirmation screen exists, **execution is gated** on accepted secure credential deletion. The draft says "not yet operational". Re-verify before release.
+- Unresolved: retention of support email; children and minimum age; regional rights wording; effective date; whether Bluetooth, local-network or location permissions appear when nearby exchange ships (the policy must then be re-issued); Apple and Google data-control requirements (account deletion rules apply to apps that create accounts and CampingTally creates none, so confirm with counsel); store privacy labels and Data safety answers.
+- Owner approval: wording, effective date. Legal review: regional rights, minimum age, club-member data about third parties.
+
+## 4. CampingTally Terms of Use
+- Intended URL: https://amanchilabs.com/apps/campingtally/terms/ (**not deployed**). Draft: `campingtally-terms.html`.
+- Reconciled in this change with the owner-approved subscription disclosure: monthly or annual subscription, invited participants free, one-month free trial for eligible new subscribers, automatic renewal at the price and period shown unless cancelled, store handles payment, management, cancellation and restoration, store determines price and trial eligibility.
+- Not invented: no refund, cancellation, device-ownership or trial policy beyond store terms.
+- Unresolved: liability and warranty; refunds beyond store policy; termination, governing law, disputes; minimum age; effective date; whether "Restore Purchases" is named in the terms (CampingTally agent says the app text mentions it).
+- Owner approval: the final text and whether to name Restore Purchases. Legal review: all items above, plus the club-organizer responsibility and offline-communication limits.
+- Support URL for the app: https://amanchilabs.com/apps/campingtally/#support (the product page, which **will** be deployed with the showcase).
+
+## 5. LLCBookKeepingTaxReturn Privacy Policy
+- Intended URL: https://amanchilabs.com/apps/llc-tax/privacy/ (**not deployed**). Draft: `llc-tax-privacy.html`.
+- Source: LLC checkpoint rev 104 and the LLC agent's reply of 2026-12-20. Local financial records; app excludes records from OS backups; no AI service offered; no purchases.
+- Not claimed: native recovery, in-app backup, restore, export or deletion. The LLC agent states these are on governance hold and not certified.
+- Unresolved: confirmation against a release build; deletion, backup and recovery controls; support message retention; regional rights; effective date.
+- Owner approval: wording and wording of "records stay on your device" for a release build. Legal review: handling of taxpayer identifiers and member information.
+
+## 6. LLCBookKeepingTaxReturn Terms of Use
+- Intended URL: https://amanchilabs.com/apps/llc-tax/terms/ (**not deployed**). Draft: `llc-tax-terms.html`.
+- Contains the required disclaimer. It states the application does not file returns.
+- Unresolved: commercial terms (none exist; no pricing or billing has been approved), liability, warranty, refunds, governing law, effective date.
+- Owner approval: commercial model. Legal review: tax-advice disclaimer sufficiency.
+
+## Focused owner clarifications
+- O-1: the exact registered legal name of the company, from formation records.
+- O-2: approval to name "Restore Purchases" in the CampingTally terms, and the final text for items 3 and 4.
+- O-3: DermaPrivate 2.0 policy and terms approval, and which AI providers ship.
+
+## Publication path (after approval)
+1. Move the approved draft HTML into `public/apps/<app>/{privacy,terms}/index.html`, remove the draft banner and noindex, add it to `public/sitemap.xml`, add the footer link on the product page.
+2. Update `tests/product-pages.spec.ts` (the "unapproved drafts" test lists the draft routes).
+3. Merge, deploy with owner authorization, verify HTTP 200 and no draft banner, then send the exact URLs to the CampingTally agent.

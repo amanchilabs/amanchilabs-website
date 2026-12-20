@@ -12,30 +12,35 @@ The homepage stays the existing React/Vite view. Product and legal pages are han
 6. Alternative: convert the homepage to static HTML later if the owner wants React removed; not needed for launch.
 
 ## URL map
-| Product | Page | Privacy | Terms |
+| Product | Product page (deployed) | Privacy | Terms |
 |---|---|---|---|
-| DermaPrivate | `/apps/dermaprivate/` | `/apps/dermaprivate/privacy/` redirects to `https://www.dermaprivate.app/privacy/` | `/apps/dermaprivate/terms/` redirects to `https://www.dermaprivate.app/terms/` (draft there) |
-| CampingTally | `/apps/campingtally/` | `/apps/campingtally/privacy/` (draft, noindex) | `/apps/campingtally/terms/` (draft, noindex) |
-| LLCBookKeepingTaxReturn | `/apps/llc-tax/` | `/apps/llc-tax/privacy/` (draft, noindex) | `/apps/llc-tax/terms/` (draft, noindex) |
+| DermaPrivate | `/apps/dermaprivate/` | `/apps/dermaprivate/privacy/` redirects to `https://www.dermaprivate.app/privacy/` (the only effective text, still the 1.x policy) | none on this site; canonical is `https://www.dermaprivate.app/terms/`, which calls itself a draft, so it is not linked |
+| CampingTally | `/apps/campingtally/` | not deployed (draft in `docs/legal-drafts/`) | not deployed (draft in `docs/legal-drafts/`) |
+| LLCBookKeepingTaxReturn | `/apps/llc-tax/` | not deployed (draft) | not deployed (draft) |
 
-Support for all three: `support@amanchilabs.com`; each page has `#support`. Existing `/privacy.html` and homepage hashes (`#derma`, `#camping`, `#llc-tax`, `#wealth`) are unchanged.
+Intended permanent routes once approved: `/apps/campingtally/{privacy,terms}/`, `/apps/llc-tax/{privacy,terms}/`. Support for all three is `support@amanchilabs.com`; each page has `#support` (CampingTally support URL: `https://amanchilabs.com/apps/campingtally/#support`). Existing `/privacy.html` and homepage hashes (`#derma`, `#camping`, `#llc-tax`, `#wealth`) are unchanged. Draft legal text and the six-document review package are in `docs/legal-drafts/` (`LEGAL-REVIEW-PACKAGE.md`). A test fails if a draft appears in `dist/` or is linked from a product page.
 
 ## Claim sources
-- DermaPrivate: `dermaprivate-website` branch `feature/web-retailers-fonts-content-20261219` (`index.html`, unpublished 2.0 beta copy) and the live privacy policy. Not independently verified against an accepted app build.
-- CampingTally: `release_dev` `0bc602b` capability readiness matrix and continuity rev 25; subscription terms from the owner assignment and store configuration record.
-- LLC: the previous homepage description; `COMMERCIAL-POLICY-v1.0.md` price is deliberately not published.
+- DermaPrivate: `dermaprivate-website` branch `feature/web-retailers-fonts-content-20261219` (unpublished 2.0 copy) and the live privacy policy. Commercial record: `dermaprivate/docs/phase5/PRO-CAPABILITY-MATRIX.md` (2026-12-11, $9.99 one-time Pro, customer-owned AI keys, no app-level trial). The page is price-neutral. Not verified against an accepted app build.
+- CampingTally: CampingTally continuity rev 31 (`90be314`) and the CampingTally agent's confirmation on 2026-12-20; subscription disclosure from the owner-approved in-app text.
+- LLC: previous homepage description narrowed after the LLC agent's reply on 2026-12-20 (no optional AI, no available backup/export/deletion, tax figures not validated, no store release or pricing).
 
 ## Asset provenance
 | File | Source |
 |---|---|
-| `dermaprivate/icon.png` | `dermaprivate-website/assets/brand/app-icon.png` |
-| `dermaprivate/screenshots/welcome.jpg` | `dermaprivate-website/assets/screenshots/welcome-2.0.png` |
-| `campingtally/icon.png` | `camping-tally` iOS AppIcon 1024 (approval not confirmed) |
-| `campingtally/screenshots/campsite-illustration.jpg` | `camping-tally/app/assets/images/s001_hero_campsite.png` (artwork) |
-| `llc-tax/icon.png` | `llc-bookkeeping-taxreturn/assets/branding/exports/app-icon.png` |
+| `dermaprivate/icon.png` | `dermaprivate/assets/brand/icon.png`, the icon configured in the app's `app.config.ts`, resized to 256 px |
+| `dermaprivate/screenshots/welcome.jpg` | `dermaprivate-website/assets/screenshots/welcome-2.0.png` (unchanged; no accepted-build replacement exists) |
+| `campingtally/icon.png` | `camping-tally/app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png`, SHA-256 `549fb1ba...b0c1`, resized to 256 px; the CampingTally agent confirmed it is the shipped icon |
+| `campingtally/screenshots/campsite-illustration.jpg` | `camping-tally/app/assets/images/s001_hero_campsite.png` (artwork, labelled as such) |
+| `llc-tax/icon.png` | `llc-bookkeeping-taxreturn/assets/branding/exports/app-icon.png`, SHA-256 `296866e7...2734`, resized to 256 px; no owner approval record found by the LLC agent |
+
+No screenshot of the LLC app is used (no build is accepted). The Stage 2 DermaPrivate captures are not used (QA build, affiliate product imagery). Authentic CampingTally screenshots from `90be314` have been requested.
+
+## Test stability note
+The keyboard test failed once when it ran alongside another test file. The cause was a test timing assumption: after a view change the app moves focus to the new heading two animation frames later (intended behavior), and the test did not wait for it, so a late move could take focus from the controls the test had just focused. The test now waits for that focus before continuing. No keyboard assertion was weakened and the application code is unchanged. The cause was found by reading the code, not by reproducing the failure.
 
 ## Open before production
-Owner approval of screenshots and icons; legal review of the four drafts; DermaPrivate terms finalisation; reconcile the live dermaprivate.app copy (advertises a 14-day Pro trial) with 2.0 commercial policy; confirm legal entity spelling ("Amanchi Labs LLC" used, matching published legal text).
+See `docs/legal-drafts/LEGAL-REVIEW-PACKAGE.md`. Owner decisions: registered legal entity name, CampingTally terms wording, DermaPrivate 2.0 legal approval, merge and deploy authorization, image approvals.
 
 ## Independent review
 A separate read-only agent reviewed `9092542` and reported eight findings (backup statements in two privacy drafts, DermaPrivate policy/affiliate/AI qualifiers, camera wording, redirect-page SEO, email subjects). All eight were addressed in the following commit. It did not run tests or a browser, and it did not re-review the fixes.
