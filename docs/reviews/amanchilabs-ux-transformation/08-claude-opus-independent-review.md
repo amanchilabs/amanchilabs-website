@@ -25,11 +25,11 @@ The `feature/ux-transformation-nov23` branch represents a substantial, well-exec
 
 | Requirement | Evidence | Verdict |
 |---|---|---|
-| Asymmetric 40/60 desktop layout | `grid-template-columns: 40% 60%` in [CompanyView.css L17](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.css#L17) | ✅ Confirmed |
-| Left narrative column (manifesto) | `.col-narrative` with static manifesto content in [CompanyView.tsx L345-L388](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L345-L388) | ✅ Confirmed |
-| Right dynamic canvas (view changes) | `.col-dynamic` with `key={view}` swap in [CompanyView.tsx L391-L427](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L391-L427) | ✅ Confirmed |
-| Persistent StudioHeader dock | [StudioHeader.tsx](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/components/StudioHeader.tsx) with pill-shaped `.studio-nav-dock` | ✅ Confirmed |
-| Status badge text | `"Private by Design · Local by Default"` in [StudioHeader.tsx L87](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/components/StudioHeader.tsx#L87) | ✅ Confirmed |
+| Asymmetric 40/60 desktop layout | `grid-template-columns: 40% 60%` in [CompanyView.css L17](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.css#L17) | ✅ Confirmed |
+| Left narrative column (manifesto) | `.col-narrative` with static manifesto content in [CompanyView.tsx L345-L388](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L345-L388) | ✅ Confirmed |
+| Right dynamic canvas (view changes) | `.col-dynamic` with `key={view}` swap in [CompanyView.tsx L391-L427](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L391-L427) | ✅ Confirmed |
+| Persistent StudioHeader dock | [StudioHeader.tsx](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/components/StudioHeader.tsx) with pill-shaped `.studio-nav-dock` | ✅ Confirmed |
+| Status badge text | `"Private by Design · Local by Default"` in [StudioHeader.tsx L87](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/components/StudioHeader.tsx#L87) | ✅ Confirmed |
 | Full-width utilization | `width: 100%` on grid, no sidebar offset, confirmed in 1728px screenshot | ✅ Confirmed |
 
 **Visual verification from screenshots:**
@@ -41,7 +41,7 @@ The `feature/ux-transformation-nov23` branch represents a substantial, well-exec
 
 **Issue Found — Duplicate `@container` Rule:**
 
-In [CompanyView.css L407-L422](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.css#L407-L422), the container query block `@container (max-width: 650px)` is duplicated verbatim. The second copy (L416-L422) is redundant.
+In [CompanyView.css L407-L422](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.css#L407-L422), the container query block `@container (max-width: 650px)` is duplicated verbatim. The second copy (L416-L422) is redundant.
 
 ```css
 /* Lines 407-413: First copy */
@@ -75,13 +75,13 @@ This is the critical anti-hallucination requirement. I verified every public sho
 
 | Route | Renders? | Silently Redirected? | Verdict |
 |---|---|---|---|
-| `#llc-tax` | ✅ Dedicated view ([CompanyView.tsx L246-L265](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L246-L265)) | No — renders informational card | ✅ |
-| `#interview` | ✅ Dedicated view ([CompanyView.tsx L268-L288](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L268-L288)) | No — renders informational card | ✅ |
-| `#fieldtally` | ✅ Dedicated view ([CompanyView.tsx L290-L310](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L290-L310)) | No — renders informational card | ✅ |
+| `#llc-tax` | ✅ Dedicated view ([CompanyView.tsx L246-L265](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L246-L265)) | No — renders informational card | ✅ |
+| `#interview` | ✅ Dedicated view ([CompanyView.tsx L268-L288](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L268-L288)) | No — renders informational card | ✅ |
+| `#fieldtally` | ✅ Dedicated view ([CompanyView.tsx L290-L310](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L290-L310)) | No — renders informational card | ✅ |
 
 **Key architectural observations:**
-- The `APPROVED_APPLICATIONS` constant in [MobileNav.tsx L15-L18](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/components/MobileNav.tsx#L15-L18) explicitly names only DermaPrivate and WealthPrivate.
-- The `ProductCard` component type ([ProductCard.tsx L4](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/components/ProductCard.tsx#L4)) only accepts `'wealth' | 'derma'`, making it structurally impossible to generate showcase cards for unapproved products.
+- The `APPROVED_APPLICATIONS` constant in [MobileNav.tsx L15-L18](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/components/MobileNav.tsx#L15-L18) explicitly names only DermaPrivate and WealthPrivate.
+- The `ProductCard` component type ([ProductCard.tsx L4](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/components/ProductCard.tsx#L4)) only accepts `'wealth' | 'derma'`, making it structurally impossible to generate showcase cards for unapproved products.
 - Legacy routes render as informational `dynamic-card` containers with contact actions (email links), NOT as full product showcase cards with spec grids.
 - The `data-parent-active` attribute correctly excludes `llc-tax`, `interview`, and `fieldtally` from highlighting the Products nav tab.
 
@@ -90,11 +90,11 @@ This is the critical anti-hallucination requirement. I verified every public sho
 
 **Minor Issue — `noscript` fallback in `index.html`:**
 
-The `<noscript>` block at [index.html L68-L69](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/index.html#L68-L69) still lists all five products including the unapproved ones:
+The `<noscript>` block at [index.html L68-L69](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/index.html#L68-L69) still lists all five products including the unapproved ones:
 
 > "DermaPrivate (in testing) for skincare routine planning; LLCBookKeepingTaxReturn (in development)... InterviewPrivate (in development)... FieldTally (in development)..."
 
-The same applies to the `<meta name="description">` tag at [index.html L8](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/index.html#L8) and the `ld+json` description at [index.html L40](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/index.html#L40).
+The same applies to the `<meta name="description">` tag at [index.html L8](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/index.html#L8) and the `ld+json` description at [index.html L40](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/index.html#L40).
 
 **Severity: Low-Medium.** These are SEO/crawler/metadata surfaces. The `noscript` block is likely out of scope for this transformation (it predates the branch), but the meta description mentioning unapproved products by name may warrant alignment. The constraint says "public showcases" — whether crawled metadata constitutes a "showcase" is a stakeholder judgment call.
 
@@ -117,16 +117,16 @@ I performed a comprehensive text search across all rendered copy in source files
 
 | Required Phrase | Location | Verdict |
 |---|---|---|
-| "Private by Design. Local by Default. AI by Choice." | [CompanyView.tsx L349-L351](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L349-L351) (manifesto h1) | ✅ |
-| "Your Data. Your Device. Your Control." | [CompanyView.tsx L359](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L359) (promise panel) | ✅ |
-| Footer signature repeat | [CompanyView.tsx L423-L424](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L423-L424) | ✅ |
-| Status badge | [StudioHeader.tsx L87](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/components/StudioHeader.tsx#L87) | ✅ |
+| "Private by Design. Local by Default. AI by Choice." | [CompanyView.tsx L349-L351](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L349-L351) (manifesto h1) | ✅ |
+| "Your Data. Your Device. Your Control." | [CompanyView.tsx L359](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L359) (promise panel) | ✅ |
+| Footer signature repeat | [CompanyView.tsx L423-L424](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L423-L424) | ✅ |
+| Status badge | [StudioHeader.tsx L87](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/components/StudioHeader.tsx#L87) | ✅ |
 
 **Copy language audit:**
 - Badge items use qualified language: "On-Device Storage & Processing **by Design**", "Optional External AI: **User-Initiated by Choice**", "Independent Everyday Use: **No Cloud Account Required**"
 - These are design-intent statements, not universal guarantees. ✅
-- The "Why" section includes honest disclaimers: "It doesn't eliminate security risks" ([CompanyView.tsx L79](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L79))
-- Product disclaimers are present in both showcase and legacy views: "these are design goals" ([CompanyView.tsx L46](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L46))
+- The "Why" section includes honest disclaimers: "It doesn't eliminate security risks" ([CompanyView.tsx L79](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L79))
+- Product disclaimers are present in both showcase and legacy views: "these are design goals" ([CompanyView.tsx L46](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L46))
 - WealthPrivate showcase spec table uses architectural/deterministic terms (Accounting Model, Storage Architecture, Sync Standard, Tax Outlook Mode) — no fabricated financial figures. ✅
 - DermaPrivate spec table uses deterministic terms (Routine Planning, Safety Engine, AI Assistance, Live Web Companion) — no fake skin analysis scores. ✅
 
@@ -156,12 +156,12 @@ I performed a comprehensive text search across all rendered copy in source files
 
 **Router mechanics verified:**
 - Uses `window.location.hash` exclusively — fires native `hashchange` events correctly for browser history. ✅
-- `navigate()` function maps `vision`→`#overview`, `why`→`#overview/why`, `approach`→`#overview/approach` correctly in [useHashRouter.ts L77-L86](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/hooks/useHashRouter.ts#L77-L86). ✅
-- `parseRouteFromHash` correctly handles `#main-content` skip-link target by preserving current route in [useHashRouter.ts L38-L40](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/hooks/useHashRouter.ts#L38-L40). ✅
-- Tests verify browser back/forward at [company-navigation.spec.ts L51-L54](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/tests/company-navigation.spec.ts#L51-L54). ✅
+- `navigate()` function maps `vision`→`#overview`, `why`→`#overview/why`, `approach`→`#overview/approach` correctly in [useHashRouter.ts L77-L86](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/hooks/useHashRouter.ts#L77-L86). ✅
+- `parseRouteFromHash` correctly handles `#main-content` skip-link target by preserving current route in [useHashRouter.ts L38-L40](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/hooks/useHashRouter.ts#L38-L40). ✅
+- Tests verify browser back/forward at [company-navigation.spec.ts L51-L54](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/tests/company-navigation.spec.ts#L51-L54). ✅
 
 **Edge case — `wealth` type assertion:**
-In [MobileNav.tsx L17](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/components/MobileNav.tsx#L17), `'wealth' as PanelId` requires a type assertion because `'wealth'` was not in the original `PanelId` union. However, examining [useHashRouter.ts L10](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/hooks/useHashRouter.ts#L10), `'wealth'` IS in the current `PanelId` union. The `as PanelId` cast is redundant but harmless — the TypeScript compiler should infer it correctly without the cast. This suggests the code was written before the type was updated and not cleaned up.
+In [MobileNav.tsx L17](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/components/MobileNav.tsx#L17), `'wealth' as PanelId` requires a type assertion because `'wealth'` was not in the original `PanelId` union. However, examining [useHashRouter.ts L10](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/hooks/useHashRouter.ts#L10), `'wealth'` IS in the current `PanelId` union. The `as PanelId` cast is redundant but harmless — the TypeScript compiler should infer it correctly without the cast. This suggests the code was written before the type was updated and not cleaned up.
 
 **Severity: Non-blocking (code hygiene)**
 
@@ -172,12 +172,12 @@ In [MobileNav.tsx L17](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/sr
 
 | Requirement | Evidence | Verdict |
 |---|---|---|
-| Plus Jakarta Sans (400-800) | [tokens.css L41](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/tokens.css#L41): `--font-display: 'Plus Jakarta Sans'`; [index.html L30](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/index.html#L30): loaded via Google Fonts with `wght@400;500;600;700;800` | ✅ |
-| Inter (400-700) | [tokens.css L42](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/tokens.css#L42): `--font-body: 'Inter'`; loaded with `wght@400;500;600;700` | ✅ |
-| DM Mono (400-500 at minimum) | [tokens.css L44](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/tokens.css#L44): `--font-mono: 'DM Mono'`; loaded with `wght@400;500;600` | ✅ |
-| Official brandmark `/brand/logo-header.png` | [Brand.tsx L9](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/Brand.tsx#L9): `<img src="/brand/logo-header.png">` | ✅ |
+| Plus Jakarta Sans (400-800) | [tokens.css L41](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/tokens.css#L41): `--font-display: 'Plus Jakarta Sans'`; [index.html L30](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/index.html#L30): loaded via Google Fonts with `wght@400;500;600;700;800` | ✅ |
+| Inter (400-700) | [tokens.css L42](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/tokens.css#L42): `--font-body: 'Inter'`; loaded with `wght@400;500;600;700` | ✅ |
+| DM Mono (400-500 at minimum) | [tokens.css L44](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/tokens.css#L44): `--font-mono: 'DM Mono'`; loaded with `wght@400;500;600` | ✅ |
+| Official brandmark `/brand/logo-header.png` | [Brand.tsx L9](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/Brand.tsx#L9): `<img src="/brand/logo-header.png">` | ✅ |
 | No `[A]` text placeholder | Grep for `[A]` returns zero matches in source | ✅ |
-| Old Instrument Serif + DM Sans + Manrope removed | [index.html L30](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/index.html#L30) diff confirms removal; [tokens.css L2](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/tokens.css#L2) confirms new import | ✅ |
+| Old Instrument Serif + DM Sans + Manrope removed | [index.html L30](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/index.html#L30) diff confirms removal; [tokens.css L2](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/tokens.css#L2) confirms new import | ✅ |
 
 **Typography application verification:**
 - Display headings (h1, h2, h3) use `--font-display` (Plus Jakarta Sans) with `font-weight: 800` ✅
@@ -189,7 +189,7 @@ In [MobileNav.tsx L17](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/sr
 - Screenshot `01-desktop-1728-homepage-vision.png`: Bold geometric sans-serif manifesto heading is consistent with Plus Jakarta Sans 800 weight. Monospace badges are visually consistent with DM Mono. The architectural A symbol brandmark is clearly visible.
 
 > [!NOTE]
-> There is a **duplicate font import** — `@import url(...)` in [tokens.css L2](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/tokens.css#L2) AND `<link>` tag in [index.html L30](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/index.html#L30). Both load the same fonts. The `index.html` link is preconnected and loads early; the CSS `@import` is a redundant second request. This costs a minor performance penalty. **Recommendation: Remove the `@import` from `tokens.css` since `index.html` handles font loading.**
+> There is a **duplicate font import** — `@import url(...)` in [tokens.css L2](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/tokens.css#L2) AND `<link>` tag in [index.html L30](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/index.html#L30). Both load the same fonts. The `index.html` link is preconnected and loads early; the CSS `@import` is a redundant second request. This costs a minor performance penalty. **Recommendation: Remove the `@import` from `tokens.css` since `index.html` handles font loading.**
 
 ---
 
@@ -200,7 +200,7 @@ In [MobileNav.tsx L17](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/sr
 
 | Viewport | Tested? | Evidence |
 |---|---|---|
-| 1728×1117 | ✅ | [company-navigation.spec.ts L115](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/tests/company-navigation.spec.ts#L115) |
+| 1728×1117 | ✅ | [company-navigation.spec.ts L115](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/tests/company-navigation.spec.ts#L115) |
 | 1512×982 | ✅ | Same line |
 | 1440×900 | ✅ | Same line |
 | 1280×800 | ✅ | Same line |
@@ -210,10 +210,10 @@ In [MobileNav.tsx L17](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/sr
 | 375×812 | ✅ | Same line |
 
 **Zoom testing:**
-Zoom at 125%, 150%, and 200% via `document.body.style.zoom` verified at [company-navigation.spec.ts L194-L203](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/tests/company-navigation.spec.ts#L194-L203).
+Zoom at 125%, 150%, and 200% via `document.body.style.zoom` verified at [company-navigation.spec.ts L194-L203](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/tests/company-navigation.spec.ts#L194-L203).
 
 **Layout adaptation verified:**
-- Breakpoint `1023px` collapses to single-column: `grid-template-columns: 1fr` in [CompanyView.css L426-L427](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.css#L426-L427) ✅
+- Breakpoint `1023px` collapses to single-column: `grid-template-columns: 1fr` in [CompanyView.css L426-L427](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.css#L426-L427) ✅
 - Mobile overflow handled: `overflow-x: hidden` on body, `overflow-y: auto` on `#root` below 1023px ✅
 - Container queries in `.col-dynamic` handle internal grid collapse at 650px ✅
 - `overflow-wrap: anywhere` and `word-break: break-word` on action buttons prevent text overflow ✅
@@ -223,7 +223,7 @@ Zoom at 125%, 150%, and 200% via `document.body.style.zoom` verified at [company
 - `16-mobile-390-homepage-vision.png`: Clean mobile layout. Product preview cards stack vertically. Badges remain readable.
 
 **Observation — `col-dynamic` overflow-y is `hidden`:**
-On desktop, [CompanyView.css L140](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.css#L140) sets `.col-dynamic { overflow-y: hidden }`. The scrollable content area is `.company-view__content` with `overflow-y: auto`. This is architecturally correct since the section header stays fixed while content scrolls beneath it. However, if any content leaks outside `.company-view__content` within the `.col-dynamic` column (e.g., an absolutely positioned tooltip), it would be clipped. This is an acceptable architectural tradeoff.
+On desktop, [CompanyView.css L140](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.css#L140) sets `.col-dynamic { overflow-y: hidden }`. The scrollable content area is `.company-view__content` with `overflow-y: auto`. This is architecturally correct since the section header stays fixed while content scrolls beneath it. However, if any content leaks outside `.company-view__content` within the `.col-dynamic` column (e.g., an absolutely positioned tooltip), it would be clipped. This is an acceptable architectural tradeoff.
 
 ---
 
@@ -232,34 +232,34 @@ On desktop, [CompanyView.css L140](file:///Users/veerrajuamanchi/amanchi-labs/am
 
 | Requirement | Evidence | Verdict |
 |---|---|---|
-| Skip link | [index.html L49](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/index.html#L49): `<a class="skip-link" href="#main-content">Skip to content</a>` | ✅ |
-| `<main>` landmark | [CompanyView.tsx L343](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L343): `<main ... id="main-content">` | ✅ |
+| Skip link | [index.html L49](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/index.html#L49): `<a class="skip-link" href="#main-content">Skip to content</a>` | ✅ |
+| `<main>` landmark | [CompanyView.tsx L343](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L343): `<main ... id="main-content">` | ✅ |
 | `<header>` landmark | StudioHeader renders `<header>` ✅; Section header in col-dynamic renders `<header>` ✅ | ✅ |
 | `<nav>` with aria-label | "Company sections" nav ✅; "Studio Navigation" nav ✅; "Applications" nav (mobile) ✅ | ✅ |
 | `aria-current` | Active section links get `aria-current="location"` ✅ | ✅ |
-| `aria-expanded` on mobile toggle | [StudioHeader.tsx L96](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/components/StudioHeader.tsx#L96) ✅ | ✅ |
-| Dialog focus trap | [MobileNav.tsx L31-L49](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/components/MobileNav.tsx#L31-L49) with Tab/Shift+Tab wrapping ✅ | ✅ |
-| `inert` on main behind dialog | [MobileNav.tsx L28](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/components/MobileNav.tsx#L28) ✅ | ✅ |
+| `aria-expanded` on mobile toggle | [StudioHeader.tsx L96](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/components/StudioHeader.tsx#L96) ✅ | ✅ |
+| Dialog focus trap | [MobileNav.tsx L31-L49](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/components/MobileNav.tsx#L31-L49) with Tab/Shift+Tab wrapping ✅ | ✅ |
+| `inert` on main behind dialog | [MobileNav.tsx L28](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/components/MobileNav.tsx#L28) ✅ | ✅ |
 | Arrow key navigation | Both StudioHeader dock and section nav support ArrowLeft/ArrowRight wrapping ✅ | ✅ |
-| `role="dialog"` + `aria-modal` | [MobileNav.tsx L92-L94](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/components/MobileNav.tsx#L92-L94) ✅ | ✅ |
-| `role="status"` announcer | [CompanyView.tsx L429](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L429) with visually hidden live region ✅ | ✅ |
-| Focus management on view change | Heading focus via double-RAF at [CompanyView.tsx L331-L334](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L331-L334) ✅ | ✅ |
+| `role="dialog"` + `aria-modal` | [MobileNav.tsx L92-L94](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/components/MobileNav.tsx#L92-L94) ✅ | ✅ |
+| `role="status"` announcer | [CompanyView.tsx L429](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L429) with visually hidden live region ✅ | ✅ |
+| Focus management on view change | Heading focus via double-RAF at [CompanyView.tsx L331-L334](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L331-L334) ✅ | ✅ |
 | Reduced motion respect | `@media (prefers-reduced-motion: reduce)` with `animation: none !important` and `--transition-*: none` ✅ | ✅ |
 | Min 44px touch targets | Mobile toggle: `min-width: 44px; min-height: 44px` ✅; Drawer close: `44px × 44px` ✅; Nav links: `min-height: 44px` ✅ | ✅ |
 
 **Potential issue — `aria-live="polite"` on `<section>`:**
 
-The `col-dynamic` section has `aria-live="polite"` at [CompanyView.tsx L391](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L391). This means every content swap announces the entire new content to screen readers. Combined with the visually-hidden `role="status"` announcer at L429, this creates a **double announcement** situation: the status announcer says "Products" and the live region reads the entire new article content. This may be verbose for screen reader users.
+The `col-dynamic` section has `aria-live="polite"` at [CompanyView.tsx L391](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L391). This means every content swap announces the entire new content to screen readers. Combined with the visually-hidden `role="status"` announcer at L429, this creates a **double announcement** situation: the status announcer says "Products" and the live region reads the entire new article content. This may be verbose for screen reader users.
 
 **Recommendation:** Consider removing `aria-live="polite"` from `.col-dynamic` and relying solely on the focused heading + status announcer pattern, which already provides adequate feedback.
 
 **Potential issue — `<aside>` for manifesto column:**
 
-The left narrative column uses `<aside>` ([CompanyView.tsx L345](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L345)). Semantically, `<aside>` represents content tangentially related to the main content. The manifesto is the company's core statement, not tangential. A `<div>` or `<section>` with an appropriate `aria-label` would be more semantically accurate. This is a minor semantic concern.
+The left narrative column uses `<aside>` ([CompanyView.tsx L345](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L345)). Semantically, `<aside>` represents content tangentially related to the main content. The manifesto is the company's core statement, not tangential. A `<div>` or `<section>` with an appropriate `aria-label` would be more semantically accurate. This is a minor semantic concern.
 
 **Missing — `focus-visible` on `.btn-action`:**
 
-The `.btn-action` class in [ProductCard.css](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/components/ProductCard.css) has no `:focus-visible` style defined. This means keyboard users tabbing to action buttons won't see a visible focus indicator beyond browser defaults, which may not meet WCAG 2.4.7 "Focus Visible" at AA level.
+The `.btn-action` class in [ProductCard.css](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/components/ProductCard.css) has no `:focus-visible` style defined. This means keyboard users tabbing to action buttons won't see a visible focus indicator beyond browser defaults, which may not meet WCAG 2.4.7 "Focus Visible" at AA level.
 
 **Severity: Medium recommendation** — Browser defaults provide _some_ indicator, but explicit focus-visible styling matching the design system (e.g., `outline: 2px solid var(--color-forest)`) would be more reliable across browsers.
 
@@ -270,7 +270,7 @@ The `.btn-action` class in [ProductCard.css](file:///Users/veerrajuamanchi/amanc
 
 **Architecture quality:**
 - Clean component separation: `StudioHeader`, `MobileNav`, `CompanyView`, `ProductCard`, `ArchitectureBlueprint` — each with co-located CSS ✅
-- Design token system: Comprehensive CSS custom properties in [tokens.css](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/tokens.css) with semantic naming ✅
+- Design token system: Comprehensive CSS custom properties in [tokens.css](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/tokens.css) with semantic naming ✅
 - Legacy backwards compatibility: Old token aliases preserved (`--color-ink`, `--color-muted`, `--color-line`, etc.) ✅
 - State management: Hash router uses native `hashchange` events, no external router library ✅
 - Type safety: `PanelId`, `OverviewSection`, `ProductType` unions enforce constraints ✅
@@ -290,7 +290,7 @@ The implementation makes extensive use of inline `style={{ ... }}` in JSX, parti
 **Severity: Non-blocking (code maintainability)**
 
 **Test suite assessment:**
-The test file at [company-navigation.spec.ts](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/tests/company-navigation.spec.ts) contains 8+ well-structured test cases covering:
+The test file at [company-navigation.spec.ts](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/tests/company-navigation.spec.ts) contains 8+ well-structured test cases covering:
 - All direct routes and reloads ✅
 - Sequential navigation with layout stability ✅
 - Keyboard navigation with arrow keys ✅
@@ -315,16 +315,16 @@ The old test also checked that legacy product views (`derma`, `llc-tax`, `interv
 
 | File | Line(s) | What It Verifies |
 |---|---|---|
-| [CompanyView.css L17](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.css#L17) | `grid-template-columns: 40% 60%` | 40/60 asymmetric layout |
-| [CompanyView.tsx L349-L351](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L349-L351) | Manifesto h1 text | Approved philosophy tagline |
-| [CompanyView.tsx L359](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L359) | Promise panel | "Your Data. Your Device. Your Control." |
-| [CompanyView.tsx L410](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.tsx#L410) | `data-parent-active` | Only derma + wealth highlight Products |
-| [MobileNav.tsx L15-L17](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/components/MobileNav.tsx#L15-L17) | `APPROVED_APPLICATIONS` | Only DermaPrivate + WealthPrivate |
-| [ProductCard.tsx L4](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/components/ProductCard.tsx#L4) | `ProductType` union | Type-level scope enforcement |
-| [Brand.tsx L9](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/Brand.tsx#L9) | `src="/brand/logo-header.png"` | Official brandmark asset |
-| [useHashRouter.ts L50-L54](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/hooks/useHashRouter.ts#L50-L54) | `wealth` and `derma` route parsing | Dedicated panel routing |
-| [StudioHeader.tsx L87](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/components/StudioHeader.tsx#L87) | Status badge text | "Private by Design · Local by Default" |
-| [tokens.css L41-L44](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/tokens.css#L41-L44) | Font family declarations | Plus Jakarta Sans + Inter + DM Mono |
+| [CompanyView.css L17](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.css#L17) | `grid-template-columns: 40% 60%` | 40/60 asymmetric layout |
+| [CompanyView.tsx L349-L351](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L349-L351) | Manifesto h1 text | Approved philosophy tagline |
+| [CompanyView.tsx L359](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L359) | Promise panel | "Your Data. Your Device. Your Control." |
+| [CompanyView.tsx L410](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.tsx#L410) | `data-parent-active` | Only derma + wealth highlight Products |
+| [MobileNav.tsx L15-L17](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/components/MobileNav.tsx#L15-L17) | `APPROVED_APPLICATIONS` | Only DermaPrivate + WealthPrivate |
+| [ProductCard.tsx L4](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/components/ProductCard.tsx#L4) | `ProductType` union | Type-level scope enforcement |
+| [Brand.tsx L9](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/Brand.tsx#L9) | `src="/brand/logo-header.png"` | Official brandmark asset |
+| [useHashRouter.ts L50-L54](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/hooks/useHashRouter.ts#L50-L54) | `wealth` and `derma` route parsing | Dedicated panel routing |
+| [StudioHeader.tsx L87](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/components/StudioHeader.tsx#L87) | Status badge text | "Private by Design · Local by Default" |
+| [tokens.css L41-L44](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/tokens.css#L41-L44) | Font family declarations | Plus Jakarta Sans + Inter + DM Mono |
 
 ---
 
@@ -334,9 +334,9 @@ The old test also checked that legacy product views (`derma`, `llc-tax`, `interv
 
 | # | Issue | Severity | File | Description |
 |---|---|---|---|---|
-| 1 | Duplicate `@container` rule | Low | [CompanyView.css L407-L422](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/CompanyView.css#L407-L422) | Container query block duplicated verbatim. Remove second copy. |
-| 2 | Redundant type assertion | Low | [MobileNav.tsx L17](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/components/MobileNav.tsx#L17) | `'wealth' as PanelId` unnecessary since `wealth` is in union type. |
-| 3 | `noscript`/meta description scope | Low-Med | [index.html L8, L40, L68-L69](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/index.html#L8) | Still mentions unapproved products by name in SEO metadata and noscript fallback. Stakeholder should decide if this violates scope control policy for public surfaces. |
+| 1 | Duplicate `@container` rule | Low | [CompanyView.css L407-L422](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/CompanyView.css#L407-L422) | Container query block duplicated verbatim. Remove second copy. |
+| 2 | Redundant type assertion | Low | [MobileNav.tsx L17](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/components/MobileNav.tsx#L17) | `'wealth' as PanelId` unnecessary since `wealth` is in union type. |
+| 3 | `noscript`/meta description scope | Low-Med | [index.html L8, L40, L68-L69](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/index.html#L8) | Still mentions unapproved products by name in SEO metadata and noscript fallback. Stakeholder should decide if this violates scope control policy for public surfaces. |
 
 ### Recommendations (9)
 
@@ -354,7 +354,7 @@ The old test also checked that legacy product views (`derma`, `llc-tax`, `interv
 
 ### Visual Rendering Issue — Architecture Blueprint Dashed Arrow
 
-In screenshot `03-desktop-1728-our-approach-blueprint.png`, the dashed conduit between "Your Device" and "External AI" renders as the text `dash;>` rather than a visual dashed arrow. This is because [ArchitectureBlueprint.tsx L30](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/src/site/components/ArchitectureBlueprint.tsx#L30) uses `&dash;&gt;` which renders as the Unicode dash character followed by `>`. While functional, it's not as polished as the solid arrow (`→`) used for the first wire. This is a visual polish item, not a compliance issue.
+In screenshot `03-desktop-1728-our-approach-blueprint.png`, the dashed conduit between "Your Device" and "External AI" renders as the text `dash;>` rather than a visual dashed arrow. This is because [ArchitectureBlueprint.tsx L30](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/src/site/components/ArchitectureBlueprint.tsx#L30) uses `&dash;&gt;` which renders as the Unicode dash character followed by `>`. While functional, it's not as polished as the solid arrow (`→`) used for the first wire. This is a visual polish item, not a compliance issue.
 
 ---
 

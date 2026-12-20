@@ -8,7 +8,7 @@
 
 **Tech Stack:** React 18, TypeScript, Vite, Vanilla CSS custom properties (design tokens), Google Fonts (`Plus Jakarta Sans`, `Inter`, `DM Mono`), Playwright E2E.
 
-**Spec:** [docs/reviews/amanchilabs-ux-transformation/07-refined-concept-a-evaluation.md](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/docs/reviews/amanchilabs-ux-transformation/07-refined-concept-a-evaluation.md), [docs/reviews/amanchilabs-ux-transformation/refined-concept-a.html](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/docs/reviews/amanchilabs-ux-transformation/refined-concept-a.html), and Retina baseline mockups in [docs/reviews/amanchilabs-ux-transformation/img/](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/docs/reviews/amanchilabs-ux-transformation/img/).
+**Spec:** [docs/reviews/amanchilabs-ux-transformation/07-refined-concept-a-evaluation.md](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/docs/reviews/amanchilabs-ux-transformation/07-refined-concept-a-evaluation.md), [docs/reviews/amanchilabs-ux-transformation/refined-concept-a.html](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/docs/reviews/amanchilabs-ux-transformation/refined-concept-a.html), and Retina baseline mockups in [docs/reviews/amanchilabs-ux-transformation/img/](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/docs/reviews/amanchilabs-ux-transformation/img/).
 
 ---
 

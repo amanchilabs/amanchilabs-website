@@ -174,7 +174,7 @@ All eight required screenshots have been captured at **Retina 2x resolution** an
 
 ### Interactive Prototype & Viewer
 * **Standalone Viewer:** Open [`/Users/veerrajuamanchi/Downloads/Amanchi-Labs-Refined-Concept-A/index.html`](file:///Users/veerrajuamanchi/Downloads/Amanchi-Labs-Refined-Concept-A/index.html) to view all mockups arranged with full-size links.
-* **Interactive Prototype:** Open [`/Users/veerrajuamanchi/Downloads/Amanchi-Labs-Refined-Concept-A/interactive-prototype.html`](file:///Users/veerrajuamanchi/Downloads/Amanchi-Labs-Refined-Concept-A/interactive-prototype.html) (or in repo: [`docs/reviews/amanchilabs-ux-transformation/refined-concept-a.html`](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/docs/reviews/amanchilabs-ux-transformation/refined-concept-a.html)) to test live section switching, hover states, and responsive scaling.
+* **Interactive Prototype:** Open [`/Users/veerrajuamanchi/Downloads/Amanchi-Labs-Refined-Concept-A/interactive-prototype.html`](file:///Users/veerrajuamanchi/Downloads/Amanchi-Labs-Refined-Concept-A/interactive-prototype.html) (or in repo: [`docs/reviews/amanchilabs-ux-transformation/refined-concept-a.html`](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/docs/reviews/amanchilabs-ux-transformation/refined-concept-a.html)) to test live section switching, hover states, and responsive scaling.
 
 ---
 

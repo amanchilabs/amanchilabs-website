@@ -111,9 +111,9 @@ node docs/reviews/amanchilabs-ux-transformation/capture-mockups.mjs
 ## 5. Decision & Implementation Plan
 
 - **Decision:** **FINAL VISUAL APPROVAL GRANTED** for **Refined Concept A (Modern Intelligent Minimalism)** on November 23, 2026.
-- **Official Design Specification:** [07-refined-concept-a-evaluation.md](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/docs/reviews/amanchilabs-ux-transformation/07-refined-concept-a-evaluation.md)
-- **Interactive Prototype:** [refined-concept-a.html](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/docs/reviews/amanchilabs-ux-transformation/refined-concept-a.html)
-- **Detailed Phased Implementation Plan:** [2026-11-23-refined-concept-a-implementation.md](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs/docs/superpowers/plans/2026-11-23-refined-concept-a-implementation.md)
+- **Official Design Specification:** [07-refined-concept-a-evaluation.md](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/docs/reviews/amanchilabs-ux-transformation/07-refined-concept-a-evaluation.md)
+- **Interactive Prototype:** [refined-concept-a.html](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/docs/reviews/amanchilabs-ux-transformation/refined-concept-a.html)
+- **Detailed Phased Implementation Plan:** [2026-11-23-refined-concept-a-implementation.md](file:///Users/veerrajuamanchi/amanchi-labs/amanchilabs-website/docs/superpowers/plans/2026-11-23-refined-concept-a-implementation.md)
 
 ---
 
