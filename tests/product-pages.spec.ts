@@ -49,6 +49,13 @@ test('internal links and anchors resolve', async ({ page, request }) => {
 
 test('metadata, redirects, sitemap and unpublished drafts are correct', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text()
+  expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])).toEqual([
+    'https://amanchilabs.com/',
+    'https://amanchilabs.com/apps/dermaprivate/',
+    'https://amanchilabs.com/apps/campingtally/',
+    'https://amanchilabs.com/apps/llc-tax/',
+    'https://amanchilabs.com/privacy.html',
+  ])
   for (const path of pages) {
     const html = await (await request.get(path)).text()
     const listed = sitemap.includes(`<loc>https://amanchilabs.com${path}</loc>`)
@@ -61,7 +68,7 @@ test('metadata, redirects, sitemap and unpublished drafts are correct', async ({
       expect(data.offers).toBeUndefined()
       expect(data.aggregateRating).toBeUndefined()
     } else {
-      expect(html).toContain('content="0; url=https://www.dermaprivate.app/privacy/"')
+      for (const needle of ['content="0; url=https://www.dermaprivate.app/privacy/"', '<link rel="canonical" href="https://www.dermaprivate.app/privacy/">', 'property="og:url" content="https://www.dermaprivate.app/privacy/"']) expect(html).toContain(needle)
     }
     expect(html).not.toMatch(/localhost|apps\.apple\.com|play\.google\.com/)
   }
@@ -73,7 +80,7 @@ test('unapproved legal drafts are not in the deployment output and not linked', 
   }
   for (const path of local) {
     const html = await readFile(`dist${path}index.html`, 'utf8')
-    expect(html.match(/href="\/[^"]*\/(privacy|terms)\/?"/g) ?? [], path).toEqual(path.includes('dermaprivate') ? ['href="/apps/dermaprivate/privacy/"'] : [])
+    expect(html.match(/href="(https:\/\/amanchilabs\.com)?\/[^"]*\/(privacy|terms)\/?"/g) ?? [], path).toEqual(path.includes('dermaprivate') ? ['href="/apps/dermaprivate/privacy/"'] : [])
   }
 })
 

@@ -24,7 +24,7 @@ const PRODUCTS: Record<Exclude<ProductType, 'wealth'>, Info> = {
     desc: 'Understand your skincare products, build personalized routines, and explore ingredient-aware insights with privacy-first intelligence.',
     headline: 'Smarter skincare. Your routine. Your control.',
     lead: 'A privacy-first skincare companion designed to help you understand the products you use, organize your daily routines, and make more informed skincare decisions.',
-    note: 'In testing. Features may change before release. Ingredient observations and AI suggestions are informational and do not replace professional medical advice.',
+    note: 'In testing. Features may change before release. Ingredient observations are informational and do not replace professional medical advice.',
     site: 'https://www.dermaprivate.app/',
   },
   camping: {
@@ -44,9 +44,9 @@ const PRODUCTS: Record<Exclude<ProductType, 'wealth'>, Info> = {
     icon: '/assets/llc-tax/icon.png',
     status: 'In Development',
     tag: 'Business finance & tax readiness · In development',
-    desc: 'Bookkeeping, member ownership, financial reporting, and tax preparation support for small businesses and multi-member LLCs.',
+    desc: 'Bookkeeping, member ownership, financial reporting, and tools to organize records for tax reporting for small businesses and multi-member LLCs.',
     headline: 'Your business finances. Organized. Understood. Tax-ready.',
-    lead: 'A comprehensive bookkeeping and tax-readiness application designed for LLC owners who want greater control over their financial records.',
+    lead: 'A bookkeeping and tax-readiness application designed for LLC owners who want greater control over their financial records.',
     note: 'In development. Tax features and calculations require validation before use for actual filings. The application is not a substitute for professional tax advice.',
   },
 }
