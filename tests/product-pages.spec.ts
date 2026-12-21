@@ -25,8 +25,8 @@ test('homepage lists products in launch order and links to their destinations', 
   await expect(links).toHaveText([/DermaPrivate/, /CampingTally/, /LLCBookKeepingTaxReturn/])
   await links.first().click()
   await expect(page).toHaveURL(/\/apps\/dermaprivate\/$/)
-  await expect(page.getByRole('link', { name: 'Visit DermaPrivate Website' }).first()).toHaveAttribute('href', 'https://www.dermaprivate.app/')
-  await expect(page.getByRole('link', { name: 'Explore the DermaPrivate Mobile App' }).first()).toHaveAttribute('href', 'https://www.dermaprivate.app/app/')
+  await expect(page.getByRole('link', { name: 'Visit DermaPrivate Website (dermaprivate.app)' }).first()).toHaveAttribute('href', 'https://www.dermaprivate.app/')
+  await expect(page.getByRole('link', { name: 'Explore Mobile App (dermaprivate.app)' }).first()).toHaveAttribute('href', 'https://www.dermaprivate.app/app/')
 })
 
 test('static pages are self-contained, accessible and fit phone and desktop', async ({ page }) => {
