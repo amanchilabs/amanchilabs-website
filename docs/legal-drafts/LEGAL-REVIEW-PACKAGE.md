@@ -2,7 +2,17 @@
 
 Status of everything here: **drafts for owner and qualified legal review. None is effective.** The draft HTML for CampingTally and LLCBookKeepingTaxReturn lives in this folder and is deliberately **not** part of the deployment output (`public/`). Nothing here may be submitted to App Store Connect or Google Play Console.
 
-Entity name: published legal text and these drafts say "Amanchi Labs LLC". Brand and policy say "AmanchiLabs LLC". No formation or registration record was found in the workspace, so the exact registered name is **owner clarification O-1**. Use the registered name wherever a legal document names the company.
+Entity name: published legal text, these drafts, and the executed Operating Agreement (effective November 21, 2026, per LLCBookKeepingTaxReturn continuity rev 105) use **Amanchi Labs LLC**. Corporate brand headers use "AmanchiLabs LLC". Confirm during owner review that **Amanchi Labs LLC** is the exact registered legal entity name for all app store and legal filings (O-1).
+
+## Permanent URL map and readiness
+
+| Application | Product URL | Privacy Policy URL | Terms of Use URL | Support URL | Current status |
+|---|---|---|---|---|---|
+| DermaPrivate | `https://amanchilabs.com/apps/dermaprivate/` | `https://amanchilabs.com/apps/dermaprivate/privacy/` (redirects to `https://www.dermaprivate.app/privacy/`) | `https://amanchilabs.com/apps/dermaprivate/terms/` (canonical `https://www.dermaprivate.app/terms/` is still a draft; not linked) | `https://amanchilabs.com/apps/dermaprivate/#support` | Product page & privacy redirect ready; privacy is 1.x policy; 2.0 policy & terms await approval |
+| CampingTally | `https://amanchilabs.com/apps/campingtally/` | `https://amanchilabs.com/apps/campingtally/privacy/` (draft) | `https://amanchilabs.com/apps/campingtally/terms/` (draft) | `https://amanchilabs.com/apps/campingtally/#support` | Product page & support ready; privacy & terms drafts in `docs/legal-drafts/` (not deployed) |
+| LLCBookKeepingTaxReturn | `https://amanchilabs.com/apps/llc-tax/` | `https://amanchilabs.com/apps/llc-tax/privacy/` (draft) | `https://amanchilabs.com/apps/llc-tax/terms/` (draft) | `https://amanchilabs.com/apps/llc-tax/#support` | Product page & support ready; privacy & terms drafts in `docs/legal-drafts/` (not deployed) |
+
+Local review index: open `docs/legal-drafts/index.html` locally to inspect the four corporate draft HTML documents together.
 
 Common contact: support@amanchilabs.com (owner-approved, per the DermaPrivate checkpoint 3 record; it is the address on all pages).
 
@@ -52,9 +62,9 @@ Common contact: support@amanchilabs.com (owner-approved, per the DermaPrivate ch
 - Owner approval: commercial model. Legal review: tax-advice disclaimer sufficiency.
 
 ## Focused owner clarifications
-- O-1: the exact registered legal name of the company, from formation records.
+- O-1: confirm **Amanchi Labs LLC** (from the Nov 21, 2026 Operating Agreement) is the exact registered legal name for all app store and legal documents.
 - O-2: approval to name "Restore Purchases" in the CampingTally terms, and the final text for items 3 and 4.
-- O-3: DermaPrivate 2.0 policy and terms approval, and which AI providers ship.
+- O-3: DermaPrivate 2.0 policy and terms approval, and which AI providers ship (notes say Groq; portfolio policy lists Groq, OpenAI, Anthropic and Gemini).
 
 ## Publication path (after approval)
 1. Move the approved draft HTML into `public/apps/<app>/{privacy,terms}/index.html`, remove the draft banner and noindex, add it to `public/sitemap.xml`, add the footer link on the product page.
