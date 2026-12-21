@@ -17,7 +17,7 @@ type Info = {
 const PRODUCTS: Record<Exclude<ProductType, 'wealth'>, Info> = {
   derma: {
     name: 'DermaPrivate',
-    page: 'https://www.dermaprivate.app/app/',
+    page: '/apps/dermaprivate/',
     icon: '/assets/dermaprivate/icon.png',
     status: 'In Testing',
     tag: 'Personal skincare intelligence · In testing',
@@ -111,8 +111,8 @@ export function ProductCard({ product, mode }: Props) {
         <h3 className="card-title">{info.name}</h3>
         <p className="card-desc">{info.desc}</p>
       </div>
-      <a className="btn-action" href={info.page} target={product === 'derma' ? '_blank' : undefined} rel={product === 'derma' ? 'noopener noreferrer' : undefined}>
-        {product === 'derma' ? 'Open DermaPrivate (dermaprivate.app)' : `Discover ${info.name}`} {product === 'derma' ? <ExternalIcon aria-hidden="true" /> : <ArrowIcon aria-hidden="true" />}
+      <a className="btn-action" href={info.page}>
+        Discover {info.name} <ArrowIcon aria-hidden="true" />
       </a>
     </div>
   ) : (

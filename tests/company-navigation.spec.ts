@@ -139,7 +139,7 @@ test('testing status, external link and contacts are correct', async ({ page }) 
   await expect(page.getByRole('link', { name: 'Explore DermaPrivate', exact: true })).toHaveAttribute('href', 'https://www.dermaprivate.app/')
   await expect(page.getByRole('link', { name: 'Explore DermaPrivate', exact: true })).toHaveAttribute('rel', 'noopener noreferrer')
   for (const [route, name, path] of [
-    ['derma', 'DermaPrivate', 'https://www.dermaprivate.app/app/'],
+    ['derma', 'DermaPrivate', '/apps/dermaprivate/'],
     ['camping', 'CampingTally', '/apps/campingtally/'],
     ['llc-tax', 'LLCBookKeepingTaxReturn', '/apps/llc-tax/'],
   ]) {
@@ -152,7 +152,7 @@ test('testing status, external link and contacts are correct', async ({ page }) 
   await expect(page.getByRole('link', { name: 'Get in touch about FieldTally' })).toHaveAttribute('href', 'mailto:founder@amanchilabs.com?subject=FieldTally%20inquiry')
   await page.goto('/#contact')
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(2)
-  await page.getByRole('link', { name: 'Website privacy notice' }).click()
+  await page.getByRole('link', { name: 'Website privacy notice' }).first().click()
   await expect(page.getByRole('heading', { name: 'Website privacy notice' })).toBeVisible()
 })
 

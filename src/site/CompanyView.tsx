@@ -54,7 +54,8 @@ function ViewContent({ view }: { view: View }) {
             <ProductCard product="llc" mode="preview" />
           </div>
 
-          <div style={{ marginTop: '32px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '32px' }}>
+            <Action href="#products">Explore Our Apps</Action>
             <Action href="#overview/why">Why It Matters</Action>
           </div>
         </>
@@ -362,6 +363,12 @@ export function CompanyView({ activePanel, overviewSection }: Props) {
           <footer className="company-view__signature">
             <strong>Private by Design. Local by Default.</strong>
             <span>Your Data. Your Device. Your Control.</span>
+            <nav aria-label="Legal and support" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 16px', marginTop: '10px', fontSize: '13px' }}>
+              <a href="/#products">Products</a>
+              <a href="/privacy.html">Website privacy notice</a>
+              <a href="/disclaimer/">Disclaimer</a>
+              <a href="/#contact">Contact</a>
+            </nav>
           </footer>
         </div>
       </section>

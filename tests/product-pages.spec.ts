@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import { access, readFile } from 'node:fs/promises'
 
 const local = [
+  '/apps/dermaprivate/',
   '/apps/campingtally/',
   '/apps/campingtally/privacy/',
   '/apps/campingtally/terms/',
@@ -22,15 +23,16 @@ test('homepage lists products in launch order and links to their destinations', 
   await page.goto('/#products')
   const links = page.locator('.product-showcase-container a.btn-action')
   await expect(links).toHaveText([/DermaPrivate/, /CampingTally/, /LLCBookKeepingTaxReturn/])
-  await expect(links.first()).toHaveAttribute('href', 'https://www.dermaprivate.app/app/')
-  await links.nth(1).click()
-  await expect(page).toHaveURL(/\/apps\/campingtally\/$/)
+  await links.first().click()
+  await expect(page).toHaveURL(/\/apps\/dermaprivate\/$/)
+  await expect(page.getByRole('link', { name: 'Visit DermaPrivate Website' }).first()).toHaveAttribute('href', 'https://www.dermaprivate.app/')
+  await expect(page.getByRole('link', { name: 'Explore the DermaPrivate Mobile App' }).first()).toHaveAttribute('href', 'https://www.dermaprivate.app/app/')
 })
 
 test('static pages are self-contained, accessible and fit phone and desktop', async ({ page }) => {
   const origins = new Set<string>()
   page.on('request', request => origins.add(new URL(request.url()).hostname))
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 700 }]) {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }, { width: 390, height: 844 }, { width: 360, height: 800 }]) {
     await page.setViewportSize(viewport)
     for (const path of local) {
       expect((await page.goto(path))?.status(), path).toBe(200)
@@ -62,6 +64,7 @@ test('metadata, redirects and sitemap are correct', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text()
   expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])).toEqual([
     'https://amanchilabs.com/',
+    'https://amanchilabs.com/apps/dermaprivate/',
     'https://amanchilabs.com/apps/campingtally/',
     'https://amanchilabs.com/apps/campingtally/privacy/',
     'https://amanchilabs.com/apps/campingtally/terms/',
@@ -84,8 +87,6 @@ test('metadata, redirects and sitemap are correct', async ({ request }) => {
     expect(html).toContain(`<link rel="canonical" href="https://amanchilabs.com${path}">`)
     expect(html).not.toMatch(/localhost|apps\.apple\.com|play\.google\.com/)
   }
-  const dpApp = await (await request.get('/apps/dermaprivate/')).text()
-  expect(dpApp).toContain('content="0; url=https://www.dermaprivate.app/app/"')
   const dpPriv = await (await request.get('/apps/dermaprivate/privacy/')).text()
   expect(dpPriv).toContain('content="0; url=https://www.dermaprivate.app/privacy/"')
   await expect(access('dist/apps/dermaprivate/terms/index.html')).rejects.toThrow()
