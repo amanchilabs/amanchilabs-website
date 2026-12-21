@@ -30,7 +30,7 @@ Common contact: support@amanchilabs.com (owner-approved, per the DermaPrivate ch
 - Source: `TERMS-OF-USE-2.0-DRAFT.md`.
 - Unresolved: disclaimers, liability, governing law and venue (L4); subscription, refund and Pro scope wording; backup-password responsibility.
 - Owner approval: Pro model wording. Legal review: all of L4.
-- Commercial record: Pro is a $9.99 one-time purchase for AI comparison and routine review, with customer-owned AI keys and no app-level trial (`PRO-CAPABILITY-MATRIX.md`, 2026-12-11). The live dermaprivate.app home still advertises a 14-day trial, which the matrix says is not part of 2.0. No conflict between approved records was found. The conflict is between approved records and stale 1.x website copy, which the dedicated-site agent will check before release. The corporate page stays price-neutral.
+- Commercial record (updated December 21, 2026): superseding regular pricing direction is **$9.99/year** or **$0.99/month** with a **first-year-free launch direction** approved, while preserving existing purchaser rights from earlier one-time purchase products. Exact introductory offer eligibility, payment requirements, automatic renewal terms, and migration terms remain subject to explicit confirmation before commercial activation. The corporate page reflects this prerelease direction without claiming unactivated offers are live.
 
 ## 3. CampingTally Privacy Policy
 - Intended URL: https://amanchilabs.com/apps/campingtally/privacy/ (**not deployed**). Draft: `campingtally-privacy.html`.
@@ -42,9 +42,9 @@ Common contact: support@amanchilabs.com (owner-approved, per the DermaPrivate ch
 
 ## 4. CampingTally Terms of Use
 - Intended URL: https://amanchilabs.com/apps/campingtally/terms/ (**not deployed**). Draft: `campingtally-terms.html`.
-- Reconciled in this change with the owner-approved subscription disclosure: monthly or annual subscription, invited participants free, one-month free trial for eligible new subscribers, automatic renewal at the price and period shown unless cancelled, store handles payment, management, cancellation and restoration, store determines price and trial eligibility.
-- Not invented: no refund, cancellation, device-ownership or trial policy beyond store terms.
-- Unresolved: liability and warranty; refunds beyond store policy; termination, governing law, disputes; minimum age; effective date; whether "Restore Purchases" is named in the terms (CampingTally agent says the app text mentions it).
+- Reconciled on December 21, 2026 with the superseding commercial direction: **$79.99/year** or **$8.99/month** organizer subscription, **first-year-free launch direction approved** (replacing the obsolete one-month trial wording), **invited participants remain free**, native-store-managed billing (Apple App Store / Google Play). Exact introductory offer eligibility, payment requirements, automatic renewal terms, and applicability to annual versus monthly plans remain subject to explicit confirmation before commercial activation.
+- Not invented: no refund, cancellation, device-ownership, or renewal policy beyond confirmed store terms.
+- Unresolved: liability and warranty; refunds beyond store policy; termination, governing law, disputes; minimum age; effective date; exact first-year-free eligibility/renewal terms; whether "Restore Purchases" is named in the terms.
 - Owner approval: the final text and whether to name Restore Purchases. Legal review: all items above, plus the club-organizer responsibility and offline-communication limits.
 - Support URL for the app: https://amanchilabs.com/apps/campingtally/#support (the product page, which **will** be deployed with the showcase).
 
