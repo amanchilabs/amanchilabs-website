@@ -150,7 +150,7 @@ function ViewContent({ view }: { view: View }) {
           <p className="company-view__eyebrow">OUR APPLICATIONS</p>
           <h2 id="selected-heading" tabIndex={-1}>Thoughtful technology for the things that matter.</h2>
           <p className="company-view__copy" style={{ marginBottom: '24px' }}>
-            Intelligent applications designed around clarity, control, and purposeful technology.
+            Intelligent applications designed around clarity, control, and purposeful technology. Privacy-first by default, with a planned <strong>Your first year. On us.</strong> launch direction across our subscription apps (subject to store activation and eligibility).
           </p>
 
           <div className="product-showcase-container" style={{ display: 'grid', gap: '20px' }}>
@@ -216,7 +216,7 @@ function ViewContent({ view }: { view: View }) {
             <Action href="#overview">Back to Our Vision</Action>
           </div>
           <p className="company-view__disclosure" style={{ marginTop: '28px' }}>
-            &copy; 2026 Amanchi Labs LLC &middot; Independent product studio &middot; <a href="/privacy.html">Website privacy notice</a>
+            &copy; 2026 Amanchi Labs LLC &middot; Independent product studio &middot; <a href="/privacy.html">Website privacy notice</a> &middot; <a href="/disclaimer/">Disclaimer</a>
           </p>
         </>
       )

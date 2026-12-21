@@ -55,6 +55,7 @@ test('metadata, redirects, sitemap and unpublished drafts are correct', async ({
     'https://amanchilabs.com/apps/campingtally/',
     'https://amanchilabs.com/apps/llc-tax/',
     'https://amanchilabs.com/privacy.html',
+    'https://amanchilabs.com/disclaimer/',
   ])
   for (const path of pages) {
     const html = await (await request.get(path)).text()
