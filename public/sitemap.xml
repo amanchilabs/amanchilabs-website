@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://amanchilabs.com/</loc></url>
-  <url><loc>https://amanchilabs.com/apps/dermaprivate/</loc></url>
   <url><loc>https://amanchilabs.com/apps/campingtally/</loc></url>
+  <url><loc>https://amanchilabs.com/apps/campingtally/privacy/</loc></url>
+  <url><loc>https://amanchilabs.com/apps/campingtally/terms/</loc></url>
+  <url><loc>https://amanchilabs.com/apps/campingtally/ai-data/</loc></url>
+  <url><loc>https://amanchilabs.com/apps/campingtally/accessibility/</loc></url>
+  <url><loc>https://amanchilabs.com/apps/campingtally/disclaimer/</loc></url>
+  <url><loc>https://amanchilabs.com/apps/campingtally/community/</loc></url>
   <url><loc>https://amanchilabs.com/apps/llc-tax/</loc></url>
+  <url><loc>https://amanchilabs.com/apps/llc-tax/privacy/</loc></url>
+  <url><loc>https://amanchilabs.com/apps/llc-tax/terms/</loc></url>
+  <url><loc>https://amanchilabs.com/apps/llc-tax/ai-data/</loc></url>
+  <url><loc>https://amanchilabs.com/apps/llc-tax/accessibility/</loc></url>
+  <url><loc>https://amanchilabs.com/apps/llc-tax/disclaimer/</loc></url>
   <url><loc>https://amanchilabs.com/privacy.html</loc></url>
   <url><loc>https://amanchilabs.com/disclaimer/</loc></url>
 </urlset>

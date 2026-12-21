@@ -31,7 +31,7 @@ test('all direct routes and reloads render only the selected view', async ({ pag
 
 test('sequential actions, products and history stay in the shared layout', async ({ page }) => {
   await page.goto('/#overview')
-  const intro = await page.locator('.company-view__introduction').boundingBox()
+  const header = await page.locator('.studio-header').boundingBox()
   for (const [label, view] of [
     ['Why It Matters', 'why'],
     ['Our Approach', 'approach'],
@@ -42,7 +42,7 @@ test('sequential actions, products and history stay in the shared layout', async
     await page.locator('.company-view__article').getByRole('link', { name: label, exact: true }).click()
     await expect(page.locator('.company-view')).toHaveAttribute('data-view', view)
     await expect(page.locator('#selected-heading')).toBeFocused()
-    expect(await page.locator('.company-view__introduction').boundingBox()).toEqual(intro)
+    expect(await page.locator('.studio-header').boundingBox()).toEqual(header)
     expect(await page.locator('.company-view__content').evaluate(element => element.scrollTop)).toBe(0)
   }
   await page.goBack()
@@ -53,7 +53,7 @@ test('sequential actions, products and history stay in the shared layout', async
 
 test('section keyboard, sidebar wrapping, skip link and reduced motion work', async ({ page }) => {
   await page.goto('/#overview')
-  const nav = page.getByRole('navigation', { name: 'Company sections' })
+  const nav = page.locator('.studio-nav-dock')
   await expect(nav.getByRole('link')).toHaveText(['Our Vision', 'Why It Matters', 'Our Approach', 'Principles', 'Products', 'Contact'])
   await nav.getByRole('link', { name: 'Our Vision', exact: true }).focus()
   await page.keyboard.press('ArrowRight')
@@ -67,11 +67,7 @@ test('section keyboard, sidebar wrapping, skip link and reduced motion work', as
   await page.getByRole('link', { name: 'Skip to content' }).focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('#main-content')).toBeFocused()
-  const navDock = page.locator('.studio-nav-dock')
-  await navDock.getByRole('link', { name: 'Our Vision', exact: true }).focus()
-  await page.keyboard.press('ArrowRight')
-  await expect(navDock.getByRole('link', { name: 'Why It Matters', exact: true })).toBeFocused()
-  await navDock.getByRole('link', { name: 'Products', exact: true }).focus()
+  await nav.getByRole('link', { name: 'Products', exact: true }).focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('.company-view')).toHaveAttribute('data-view', 'products')
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -135,15 +131,15 @@ test('testing status, external link and contacts are correct', async ({ page }) 
   await page.goto('/#products')
   await expect(page.locator('.company-view__article')).toContainText('IN TESTING', { ignoreCase: true })
   await expect(page.locator('.company-view__article')).toContainText('IN DEVELOPMENT', { ignoreCase: true })
-  for (const route of ['derma', 'llc-tax', 'camping', 'interview', 'fieldtally']) {
+  for (const route of ['interview', 'fieldtally']) {
     await page.goto('/#' + route)
-    await expect(page.getByRole('navigation', { name: 'Company sections' }).getByRole('link', { name: 'Products', exact: true })).not.toHaveAttribute('aria-current')
+    await expect(page.locator('.studio-nav-dock').getByRole('link', { name: 'Products', exact: true })).not.toHaveAttribute('aria-current')
   }
   await page.goto('/#derma')
   await expect(page.getByRole('link', { name: 'Explore DermaPrivate', exact: true })).toHaveAttribute('href', 'https://www.dermaprivate.app/')
   await expect(page.getByRole('link', { name: 'Explore DermaPrivate', exact: true })).toHaveAttribute('rel', 'noopener noreferrer')
   for (const [route, name, path] of [
-    ['derma', 'DermaPrivate', '/apps/dermaprivate/'],
+    ['derma', 'DermaPrivate', 'https://www.dermaprivate.app/app/'],
     ['camping', 'CampingTally', '/apps/campingtally/'],
     ['llc-tax', 'LLCBookKeepingTaxReturn', '/apps/llc-tax/'],
   ]) {

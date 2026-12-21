@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:review": "npm run build && node scripts/build-local-review.mjs",
     "preview": "vite preview",
     "test:e2e": "playwright test"
   },

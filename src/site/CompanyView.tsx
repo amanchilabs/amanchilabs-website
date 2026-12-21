@@ -9,15 +9,6 @@ import './CompanyView.css'
 type Props = { activePanel: PanelId; overviewSection: OverviewSection | null }
 type View = PanelId | 'why' | 'approach'
 
-const sections = [
-  { view: 'overview', hash: '#overview', label: 'Our Vision' },
-  { view: 'why', hash: '#overview/why', label: 'Why It Matters' },
-  { view: 'approach', hash: '#overview/approach', label: 'Our Approach' },
-  { view: 'principles', hash: '#principles', label: 'Principles' },
-  { view: 'products', hash: '#products', label: 'Products' },
-  { view: 'contact', hash: '#contact', label: 'Contact' },
-] as const
-
 function Action({ href, children, external = false }: { href: string; children: ReactNode; external?: boolean }) {
   return (
     <a
@@ -364,32 +355,6 @@ export function CompanyView({ activePanel, overviewSection }: Props) {
 
       {/* Right Dynamic Canvas (Changes in Place without Layout Shifts, 60% Width) */}
       <section className="col-dynamic" aria-label="Dynamic Content View">
-        <header className="company-view__introduction">
-          <nav
-            className="company-view__navigation"
-            aria-label="Company sections"
-            onKeyDown={event => {
-              if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
-              const links = Array.from(event.currentTarget.querySelectorAll<HTMLAnchorElement>('a'))
-              const index = links.indexOf(document.activeElement as HTMLAnchorElement)
-              if (index < 0) return
-              event.preventDefault()
-              links[(index + (event.key === 'ArrowRight' ? 1 : -1) + links.length) % links.length].focus()
-            }}
-          >
-            {sections.map(section => (
-              <a
-                key={section.view}
-                href={section.hash}
-                aria-current={view === section.view ? 'location' : undefined}
-                data-parent-active={section.view === 'products' && (view === 'derma' || view === 'llc-tax' || view === 'camping' || view === 'wealth') ? '' : undefined}
-              >
-                {section.label}
-              </a>
-            ))}
-          </nav>
-        </header>
-
         <div className="company-view__content" key={view} ref={headingRef}>
           <article className="company-view__article" aria-labelledby="selected-heading">
             <ViewContent view={view} />

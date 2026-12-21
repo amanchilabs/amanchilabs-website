@@ -17,7 +17,7 @@ type Info = {
 const PRODUCTS: Record<Exclude<ProductType, 'wealth'>, Info> = {
   derma: {
     name: 'DermaPrivate',
-    page: '/apps/dermaprivate/',
+    page: 'https://www.dermaprivate.app/app/',
     icon: '/assets/dermaprivate/icon.png',
     status: 'In Testing',
     tag: 'Personal skincare intelligence · In testing',

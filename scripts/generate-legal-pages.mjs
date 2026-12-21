@@ -36,7 +36,10 @@ function formatPlain(text) {
 }
 
 function markdownToHtml(md) {
-  const lines = md.replace(/\r\n/g, '\n').split('\n');
+  const lines = md
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .filter(line => !/^Review draft\b/i.test(line.trim()));
   let title = '';
   const bodyBlocks = [];
   let currentSection = null;
@@ -206,7 +209,7 @@ async function generate() {
   await mkdir('public/disclaimer', { recursive: true });
   await writeFile('public/disclaimer/index.html', corpHtml, 'utf8');
 
-  // 2. CampingTally (6 proposed legal pages -> docs/legal-review/apps/campingtally/)
+  // 2. CampingTally (6 published legal pages -> public/apps/campingtally/)
   const ctRoutes = [
     ['PRIVACY-POLICY.md', 'privacy', 'Privacy Policy'],
     ['TERMS-OF-USE.md', 'terms', 'Terms of Use'],
@@ -222,20 +225,20 @@ async function generate() {
   for (const [file, slug, label] of ctRoutes) {
     const md = await readFile(join(STAGING, 'camping-tally', file), 'utf8');
     const parsed = markdownToHtml(md);
-    const outPath = join('docs/legal-review/apps/campingtally', slug, 'index.html');
+    const outPath = join('public/apps/campingtally', slug, 'index.html');
     await mkdir(dirname(outPath), { recursive: true });
     await writeFile(
       outPath,
       wrapPage({
         bodyClass: 'camping legal',
-        pageTitle: `CampingTally ${label} (Review Draft) | Amanchi Labs`,
-        description: `Proposed ${label} for CampingTally, awaiting owner and legal review.`,
+        pageTitle: `CampingTally ${label} | Amanchi Labs`,
+        description: `${label} for CampingTally by AmanchiLabs LLC.`,
         canonical: `https://amanchilabs.com/apps/campingtally/${slug}/`,
-        noindex: true,
+        noindex: false,
         iconSrc: '/assets/campingtally/icon.png',
         productName: 'CampingTally',
         productHref: '/apps/campingtally/',
-        draftBanner: true,
+        draftBanner: false,
         h1: parsed.title || label,
         renderedBody: parsed.renderedBody,
         crossLinks: ctCross,
@@ -251,7 +254,7 @@ async function generate() {
     );
   }
 
-  // 3. LLCBookKeepingTaxReturn (5 proposed legal pages -> docs/legal-review/apps/llc-tax/)
+  // 3. LLCBookKeepingTaxReturn (5 published legal pages -> public/apps/llc-tax/)
   const llcRoutes = [
     ['PRIVACY-POLICY.md', 'privacy', 'Privacy Policy'],
     ['TERMS-OF-USE.md', 'terms', 'Terms of Use'],
@@ -266,20 +269,20 @@ async function generate() {
   for (const [file, slug, label] of llcRoutes) {
     const md = await readFile(join(STAGING, 'llc', file), 'utf8');
     const parsed = markdownToHtml(md);
-    const outPath = join('docs/legal-review/apps/llc-tax', slug, 'index.html');
+    const outPath = join('public/apps/llc-tax', slug, 'index.html');
     await mkdir(dirname(outPath), { recursive: true });
     await writeFile(
       outPath,
       wrapPage({
         bodyClass: 'llc legal',
-        pageTitle: `LLCBookKeepingTaxReturn ${label} (Review Draft) | Amanchi Labs`,
-        description: `Proposed ${label} for LLCBookKeepingTaxReturn, awaiting owner and legal review.`,
+        pageTitle: `LLCBookKeepingTaxReturn ${label} | Amanchi Labs`,
+        description: `${label} for LLCBookKeepingTaxReturn by AmanchiLabs LLC.`,
         canonical: `https://amanchilabs.com/apps/llc-tax/${slug}/`,
-        noindex: true,
+        noindex: false,
         iconSrc: '/assets/llc-tax/icon.png',
         productName: 'LLCBookKeepingTaxReturn',
         productHref: '/apps/llc-tax/',
-        draftBanner: true,
+        draftBanner: false,
         h1: parsed.title || label,
         renderedBody: parsed.renderedBody,
         crossLinks: llcCross,
@@ -295,7 +298,7 @@ async function generate() {
     );
   }
 
-  console.log('Generated public/disclaimer/index.html and 11 review pages in docs/legal-review/');
+  console.log('Generated public/disclaimer/index.html and 11 published product legal pages in public/apps/');
 }
 
 generate();
