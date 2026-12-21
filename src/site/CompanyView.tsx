@@ -141,7 +141,7 @@ function ViewContent({ view }: { view: View }) {
           <p className="company-view__eyebrow">OUR APPLICATIONS</p>
           <h2 id="selected-heading" tabIndex={-1}>Thoughtful technology for the things that matter.</h2>
           <p className="company-view__copy" style={{ marginBottom: '24px' }}>
-            Intelligent applications designed around clarity, control, and purposeful technology. Privacy-first by default, with a planned <strong>Your first year. On us.</strong> launch direction across our subscription apps (subject to store activation and eligibility).
+            Intelligent mobile apps designed around clarity, control, and privacy-first local storage. Planned <strong>Your first year. On us.</strong> launch direction on DermaPrivate ($9.99/yr or $0.99/mo after) and CampingTally ($79.99/yr or $8.99/mo after), subject to store activation and eligibility; LLCBookKeepingTaxReturn pricing is not yet announced.
           </p>
 
           <div className="product-showcase-container" style={{ display: 'grid', gap: '20px' }}>

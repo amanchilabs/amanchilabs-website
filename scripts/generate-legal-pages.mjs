@@ -121,9 +121,15 @@ function wrapPage({
   h1,
   renderedBody,
   crossLinks,
+  subnavLinks,
+  activeHref,
   footerLinks,
 }) {
   const robots = noindex ? '\n  <meta name="robots" content="noindex">' : '';
+  const subnavHtml =
+    subnavLinks && subnavLinks.length
+      ? `\n  <nav class="subnav" aria-label="${escapeHtml(productName)} sections">${subnavLinks.map(l => `<a href="${l.href}"${l.href === activeHref ? ' aria-current="page"' : ''}>${escapeHtml(l.label)}</a>`).join('')}</nav>`
+      : '';
   const iconHtml = iconSrc
     ? `\n    <p class="legal-product"><img class="app-icon" src="${iconSrc}" alt="${escapeHtml(productName)} app icon" width="48" height="48" style="width:48px;height:48px;border-radius:12px;vertical-align:middle;margin-right:10px;"><strong>${escapeHtml(productName)}</strong></p>`
     : '';
@@ -167,7 +173,7 @@ function wrapPage({
       <a href="/#principles">Principles</a>
       <a href="/#contact">Contact</a>
     </nav>
-  </header>
+  </header>${subnavHtml}
   <main id="main">${iconHtml}
     <h1>${escapeHtml(h1)}</h1>${bannerHtml}
 ${renderedBody}${crossHtml}
@@ -222,6 +228,16 @@ async function generate() {
     href: `/apps/campingtally/${slug}/`,
     label,
   }));
+  const ctSubnav = [
+    { href: '/apps/campingtally/', label: 'Overview' },
+    { href: '/apps/campingtally/privacy/', label: 'Privacy Policy' },
+    { href: '/apps/campingtally/terms/', label: 'Terms of Use' },
+    { href: '/apps/campingtally/ai-data/', label: 'AI and Data Use' },
+    { href: '/apps/campingtally/accessibility/', label: 'Accessibility' },
+    { href: '/apps/campingtally/disclaimer/', label: 'Outdoor Safety & Expense Disclaimer' },
+    { href: '/apps/campingtally/community/', label: 'Community Guidelines' },
+    { href: '/apps/campingtally/#support', label: 'Support' },
+  ];
   for (const [file, slug, label] of ctRoutes) {
     const md = await readFile(join(STAGING, 'camping-tally', file), 'utf8');
     const parsed = markdownToHtml(md);
@@ -242,6 +258,8 @@ async function generate() {
         h1: parsed.title || label,
         renderedBody: parsed.renderedBody,
         crossLinks: ctCross,
+        subnavLinks: ctSubnav,
+        activeHref: `/apps/campingtally/${slug}/`,
         footerLinks: [
           { href: '/apps/campingtally/', label: 'CampingTally' },
           { href: 'mailto:support@amanchilabs.com?subject=CampingTally%20support', label: 'CampingTally support' },
@@ -266,6 +284,15 @@ async function generate() {
     href: `/apps/llc-tax/${slug}/`,
     label,
   }));
+  const llcSubnav = [
+    { href: '/apps/llc-tax/', label: 'Overview' },
+    { href: '/apps/llc-tax/privacy/', label: 'Privacy Policy' },
+    { href: '/apps/llc-tax/terms/', label: 'Terms of Use' },
+    { href: '/apps/llc-tax/ai-data/', label: 'AI and Data Use' },
+    { href: '/apps/llc-tax/accessibility/', label: 'Accessibility' },
+    { href: '/apps/llc-tax/disclaimer/', label: 'Tax & Bookkeeping Disclaimer' },
+    { href: '/apps/llc-tax/#support', label: 'Support' },
+  ];
   for (const [file, slug, label] of llcRoutes) {
     const md = await readFile(join(STAGING, 'llc', file), 'utf8');
     const parsed = markdownToHtml(md);
@@ -286,6 +313,8 @@ async function generate() {
         h1: parsed.title || label,
         renderedBody: parsed.renderedBody,
         crossLinks: llcCross,
+        subnavLinks: llcSubnav,
+        activeHref: `/apps/llc-tax/${slug}/`,
         footerLinks: [
           { href: '/apps/llc-tax/', label: 'LLCBookKeepingTaxReturn' },
           { href: 'mailto:support@amanchilabs.com?subject=LLCBookKeepingTaxReturn%20support', label: 'LLCBookKeepingTaxReturn support' },

@@ -33,9 +33,9 @@ const PRODUCTS: Record<Exclude<ProductType, 'wealth'>, Info> = {
     icon: '/assets/campingtally/icon.png',
     status: 'In Development',
     tag: 'Group camping coordination · In development',
-    desc: 'Complete group camping coordination: plan trip days, manage tasks, packing, carpools, and shared expenses—even off the grid.',
+    desc: 'Plan camping trips, agendas, tasks, packing, carpools, and shared expense estimates on your device (multi-device sync in development).',
     headline: 'Plan Together. Camp Together.',
-    lead: 'Coordinate every part of a group camping trip—from events, agendas, tasks, and packing lists to shared expenses—with trip records saved on your device.',
+    lead: 'Coordinate camping trips, agendas, tasks, packing lists, and shared expense estimates on your device today; multi-device sync is in development.',
     note: 'In development. Availability and individual capabilities depend on the release stage.',
   },
   llc: {
@@ -44,9 +44,9 @@ const PRODUCTS: Record<Exclude<ProductType, 'wealth'>, Info> = {
     icon: '/assets/llc-tax/icon.png',
     status: 'In Development',
     tag: 'Continuous financial & tax intelligence · In development',
-    desc: 'Continuous financial and tax intelligence for LLCs: project cash and book profit, reconcile statements, track member capital, and organize tax-ready records.',
-    headline: 'Your business finances. Organized. Understood. Tax-ready.',
-    lead: 'Continuous financial and tax-readiness intelligence designed for LLC owners who want year-round visibility into cash, recurring schedules, member capital, and books.',
+    desc: 'Organize LLC books, recurring cash outlook, statement reconciliation, and member capital on your device; tax calculations remain disabled until validated.',
+    headline: 'Your business finances. Organized. Understood.',
+    lead: 'Keep year-round visibility into cash, recurring schedules, statement reconciliation, and member capital on your device. Tax calculations remain disabled until rules are validated.',
     note: 'In development. Tax features and calculations require validation before use for actual filings. The application is not a substitute for professional tax advice.',
   },
 }
@@ -111,8 +111,8 @@ export function ProductCard({ product, mode }: Props) {
         <h3 className="card-title">{info.name}</h3>
         <p className="card-desc">{info.desc}</p>
       </div>
-      <a className="btn-action" href={info.page}>
-        Discover {info.name} <ArrowIcon aria-hidden="true" />
+      <a className="btn-action" href={info.page} target={product === 'derma' ? '_blank' : undefined} rel={product === 'derma' ? 'noopener noreferrer' : undefined}>
+        {product === 'derma' ? 'Open DermaPrivate (dermaprivate.app)' : `Discover ${info.name}`} {product === 'derma' ? <ExternalIcon aria-hidden="true" /> : <ArrowIcon aria-hidden="true" />}
       </a>
     </div>
   ) : (
